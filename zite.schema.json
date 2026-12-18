@@ -1,3 +1,366 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "tpAoAnBv1Ht",
+      "sdkName": "cateringOrders",
+      "name": "Catering Orders",
+      "primaryFieldId": "f2dyvsJNfFm",
+      "fields": [
+        {
+          "id": "f2dyvsJNfFm",
+          "sdkName": "orderNumber",
+          "definition": {
+            "name": "Order Number",
+            "type": "autonumber",
+            "template": {}
+          }
+        },
+        {
+          "id": "facDbumCS7n",
+          "sdkName": "submissionId",
+          "definition": {
+            "name": "Submission Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9WR8WuvaG2",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6N7ZK9BcA9",
+          "sdkName": "email",
+          "definition": {
+            "name": "Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "frNsTSgjPYC",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "ft51XSkmnSY",
+          "sdkName": "eventType",
+          "definition": {
+            "name": "Event Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "iYKX",
+                  "label": "Wedding",
+                  "color": "purple"
+                },
+                {
+                  "value": "cLSZ",
+                  "label": "Birthday",
+                  "color": "orange"
+                },
+                {
+                  "value": "xoFb",
+                  "label": "Engagement",
+                  "color": "blue"
+                },
+                {
+                  "value": "uPxv",
+                  "label": "Corporate",
+                  "color": "gray"
+                },
+                {
+                  "value": "22E6",
+                  "label": "Graduation",
+                  "color": "red"
+                },
+                {
+                  "value": "fNGp",
+                  "label": "Other",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "frQiErXWBYx",
+          "sdkName": "eventDate",
+          "definition": {
+            "name": "Event Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fvz5aghmGqn",
+          "sdkName": "guestCount",
+          "definition": {
+            "name": "Guest Count",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fqWEA9pPTe2",
+          "sdkName": "venue",
+          "definition": {
+            "name": "Venue",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpj3ur4SDU4",
+          "sdkName": "serviceStyle",
+          "definition": {
+            "name": "Service Style",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "7QBi",
+                  "label": "Open buffet",
+                  "color": "purple"
+                },
+                {
+                  "value": "pG61",
+                  "label": "Plated dinner",
+                  "color": "orange"
+                },
+                {
+                  "value": "gyjZ",
+                  "label": "Food stations",
+                  "color": "blue"
+                },
+                {
+                  "value": "wYzL",
+                  "label": "Drop-off / boxes",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fiUeEesypBt",
+          "sdkName": "menuItems",
+          "definition": {
+            "name": "Menu Items",
+            "type": "multiple_select",
+            "template": {
+              "options": [
+                {
+                  "value": "eBUV",
+                  "label": "Appetizers",
+                  "color": "purple"
+                },
+                {
+                  "value": "4Qfy",
+                  "label": "Main courses",
+                  "color": "orange"
+                },
+                {
+                  "value": "oHUR",
+                  "label": "Grills",
+                  "color": "blue"
+                },
+                {
+                  "value": "3d5n",
+                  "label": "Salads",
+                  "color": "gray"
+                },
+                {
+                  "value": "191Q",
+                  "label": "Desserts",
+                  "color": "red"
+                },
+                {
+                  "value": "qsFA",
+                  "label": "Event cake",
+                  "color": "yellow"
+                },
+                {
+                  "value": "xjb2",
+                  "label": "Drinks & juices",
+                  "color": "green"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fuTD2JSpktm",
+          "sdkName": "dietaryNeeds",
+          "definition": {
+            "name": "Dietary Needs",
+            "type": "multiple_select",
+            "template": {
+              "options": [
+                {
+                  "value": "i7rc",
+                  "label": "Vegetarian",
+                  "color": "purple"
+                },
+                {
+                  "value": "tBk3",
+                  "label": "Vegan",
+                  "color": "orange"
+                },
+                {
+                  "value": "7H4k",
+                  "label": "Gluten-free",
+                  "color": "blue"
+                },
+                {
+                  "value": "8BDQ",
+                  "label": "Nut allergy",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "ftdfrLxH9Kz",
+          "sdkName": "budget",
+          "definition": {
+            "name": "Budget",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "egup",
+                  "label": "Under 300 EGP",
+                  "color": "purple"
+                },
+                {
+                  "value": "m4xs",
+                  "label": "300–600 EGP",
+                  "color": "orange"
+                },
+                {
+                  "value": "chN3",
+                  "label": "600–1,000 EGP",
+                  "color": "blue"
+                },
+                {
+                  "value": "gL8r",
+                  "label": "Over 1,000 EGP",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f2yP9yuV8Y4",
+          "sdkName": "notes",
+          "definition": {
+            "name": "Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frDqsyhvfk6",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "1fef",
+                  "label": "Partial",
+                  "color": "purple"
+                },
+                {
+                  "value": "7p2b",
+                  "label": "New",
+                  "color": "orange"
+                },
+                {
+                  "value": "fPVH",
+                  "label": "Contacted",
+                  "color": "blue"
+                },
+                {
+                  "value": "9aoS",
+                  "label": "Confirmed",
+                  "color": "gray"
+                },
+                {
+                  "value": "3uW2",
+                  "label": "Completed",
+                  "color": "red"
+                },
+                {
+                  "value": "6Lo4",
+                  "label": "Cancelled",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f16XvkKqSYM",
+          "sdkName": "lastStep",
+          "definition": {
+            "name": "Last Step",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fduWS7qbfbB",
+          "sdkName": "source",
+          "definition": {
+            "name": "Source",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbpQrVeZhy9",
+          "sdkName": "submittedAt",
+          "definition": {
+            "name": "Submitted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

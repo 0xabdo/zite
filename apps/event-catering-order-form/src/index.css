@@ -1,5 +1,5 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -8,7 +8,7 @@
 @layer base {
   :root {
     /* Backfilled during migration to 2.0 */
-    --font-serif: ui-serif;
+    --font-serif: 'Fraunces', serif;
 
     /* ============================================
        THEME SYSTEM VARIABLES - DO NOT REMOVE
@@ -17,28 +17,28 @@
        ============================================ */
 
     /* Core colors */
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 44%;
+    --background: 36 40% 97%;
+    --foreground: 20 25% 14%;
+    --muted: 34 30% 92%;
+    --muted-foreground: 20 10% 42%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 47.4% 11.2%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 30 22% 86%;
+    --input: 30 22% 82%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 47.4% 11.2%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
+    --primary: 14 62% 42%;
+    --primary-foreground: 36 60% 97%;
+    --secondary: 34 35% 92%;
     --secondary-foreground: 222.2 47.4% 11.2%;
-    --accent: 210 40% 96.1%;
+    --accent: 14 60% 94%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 74% 46%;
     --destructive-foreground: 210 40% 98%;
-    --ring: 215.4 16.3% 44%;
+    --ring: 14 62% 42%;
 
     /* Border radius */
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     /* Chart colors */
     --chart-1: 12 76% 61%;
@@ -58,7 +58,7 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Font families */
-    --font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
     --font-mono: 'Courier New', monospace;
 
     /* Shadow configuration */
