@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { publicFn } from 'zitejs/start';
 import { zite } from 'zitejs/db';
+import { sendConfirmationEmail } from './confirmation-email.server';
 
 const orderSchema = z.object({
   submissionId: z.string().min(8).max(64),
@@ -53,5 +54,13 @@ export const saveCateringOrder = publicFn({
       records: [{ ...fields, status: final ? 'New' : 'Partial' }],
       matchOn: ['submissionId'],
     });
-    return { orderNumber: records[0]?.orderNumber ?? null };
+    const orderNumber = records[0]?.orderNumber ?? null;
+    if (final) {
+      try {
+        await sendConfirmationEmail({ ...fields, orderNumber });
+      } catch (err) {
+        console.error('Confirmation email failed', err);
+      }
+    }
+    return { orderNumber };
   });

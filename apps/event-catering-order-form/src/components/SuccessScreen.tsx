@@ -9,7 +9,7 @@ export function SuccessScreen({ orderNumber, name, onNew }: { orderNumber: numbe
       <h1 className="mt-4 font-serif text-3xl font-bold">Thank you{name ? `, ${name.split(' ')[0]}` : ''}!</h1>
       {orderNumber != null && <p className="mt-2 text-sm font-semibold text-primary">Order #{orderNumber}</p>}
       <p className="mt-4 text-muted-foreground">
-        We've received your catering request. A member of the Weby team will contact you within 1 business day to go over the menu, confirm the details and send you a quote.
+        We've received your catering request and emailed you a copy of your order. A member of the Weby team will contact you within 1 business day to go over the menu, confirm the details and send you a quote.
       </p>
       <Button variant="outline" className="mt-8" onClick={onNew}>Place another order</Button>
     </motion.div>
