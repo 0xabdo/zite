@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
 import { useState } from 'react';
-import { CalendarDays, ClipboardList, Hourglass, LayoutDashboard, Menu, UtensilsCrossed } from 'lucide-react';
+import { CakeSlice, CalendarDays, ClipboardList, Hourglass, LayoutDashboard, Menu, UtensilsCrossed } from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle } from '@project/components/ui/sheet';
 import { Button } from '@project/components/ui/button';
 
@@ -14,6 +14,7 @@ const NAV = [
   { to: '/orders', label: 'All orders', icon: ClipboardList },
   { to: '/upcoming', label: 'Upcoming events', icon: CalendarDays },
   { to: '/unfinished', label: 'Unfinished orders', icon: Hourglass },
+  { to: '/products', label: 'Products', icon: CakeSlice },
 ] as const;
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {

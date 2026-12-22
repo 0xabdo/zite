@@ -134,6 +134,31 @@ export type CateringOrdersRecordInput = {
   source: string | null;
 };
 
+/** A record in the "Products" table, as it is read back. */
+export type ProductsRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  category?: "Appetizers" | "Main courses" | "Grills" | "Salads" | "Desserts" | "Event cake" | "Drinks & juices" | string;
+  description?: string;
+  /** "Price". Value is a raw number; display as currency with symbol "EGP", 0 decimal places, format: local (e.g. 1,000,000.50) */
+  price?: number;
+  priceUnit?: "Per person" | "Per item" | "Per tray" | string;
+  image?: ZiteAttachment[];
+  available?: boolean;
+};
+
+/** What you may write when creating or updating a record in the "Products" table. */
+export type ProductsRecordInput = {
+  name: string | null;
+  category: "Appetizers" | "Main courses" | "Grills" | "Salads" | "Desserts" | "Event cake" | "Drinks & juices" | string | null;
+  description: string | null;
+  price: string | number | null;
+  priceUnit: "Per person" | "Per item" | "Per tray" | string | null;
+  image: ZiteAttachmentInput[] | ZiteAttachmentInput | null;
+  available: string | boolean | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -145,6 +170,7 @@ export interface ZiteAuthUser {
 
 export const zite = {
   cateringOrders: createTableClient<CateringOrdersRecordType, CateringOrdersRecordInput>('CateringOrders'), // "Catering Orders"
+  products: createTableClient<ProductsRecordType, ProductsRecordInput>('Products'), // "Products"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

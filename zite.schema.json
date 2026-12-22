@@ -361,6 +361,141 @@
           }
         }
       ]
+    },
+    {
+      "id": "trnTShPW5oH",
+      "sdkName": "products",
+      "name": "Products",
+      "primaryFieldId": "f32FGVf5i7P",
+      "fields": [
+        {
+          "id": "f32FGVf5i7P",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuvGjiSD1wp",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "4Dqf",
+                  "label": "Appetizers",
+                  "color": "purple"
+                },
+                {
+                  "value": "rkai",
+                  "label": "Main courses",
+                  "color": "orange"
+                },
+                {
+                  "value": "erC6",
+                  "label": "Grills",
+                  "color": "blue"
+                },
+                {
+                  "value": "xbj7",
+                  "label": "Salads",
+                  "color": "gray"
+                },
+                {
+                  "value": "oSYu",
+                  "label": "Desserts",
+                  "color": "red"
+                },
+                {
+                  "value": "mCzk",
+                  "label": "Event cake",
+                  "color": "yellow"
+                },
+                {
+                  "value": "1ai4",
+                  "label": "Drinks & juices",
+                  "color": "green"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f2UfFyVbcRS",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftpMr7HS5kj",
+          "sdkName": "price",
+          "definition": {
+            "name": "Price",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "EGP"
+            }
+          }
+        },
+        {
+          "id": "fkWvTpg2bTn",
+          "sdkName": "priceUnit",
+          "definition": {
+            "name": "Price Unit",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "ikuq",
+                  "label": "Per person",
+                  "color": "purple"
+                },
+                {
+                  "value": "gc1D",
+                  "label": "Per item",
+                  "color": "orange"
+                },
+                {
+                  "value": "mvtK",
+                  "label": "Per tray",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fipPgBcTmxq",
+          "sdkName": "image",
+          "definition": {
+            "name": "Image",
+            "type": "attachments",
+            "template": {}
+          }
+        },
+        {
+          "id": "fd6tTPt6qk9",
+          "sdkName": "available",
+          "definition": {
+            "name": "Available",
+            "type": "checkbox",
+            "template": {
+              "defaultValue": true
+            }
+          }
+        }
+      ]
     }
   ]
 }

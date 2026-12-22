@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppProductsRouteImport } from './routes/_app/products'
 import { Route as AppUnfinishedRouteImport } from './routes/_app/unfinished'
 import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
 import { Route as AppOrdersIndexRouteImport } from './routes/_app/orders/index'
@@ -23,6 +24,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProductsRoute = AppProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => AppRoute,
 } as any)
 const AppUnfinishedRoute = AppUnfinishedRouteImport.update({
@@ -48,12 +54,14 @@ const AppOrdersIdRoute = AppOrdersIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/products': typeof AppProductsRoute
   '/unfinished': typeof AppUnfinishedRoute
   '/upcoming': typeof AppUpcomingRoute
   '/orders/$id': typeof AppOrdersIdRoute
   '/orders/': typeof AppOrdersIndexRoute
 }
 export interface FileRoutesByTo {
+  '/products': typeof AppProductsRoute
   '/unfinished': typeof AppUnfinishedRoute
   '/upcoming': typeof AppUpcomingRoute
   '/': typeof AppIndexRoute
@@ -63,6 +71,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/products': typeof AppProductsRoute
   '/_app/unfinished': typeof AppUnfinishedRoute
   '/_app/upcoming': typeof AppUpcomingRoute
   '/_app/': typeof AppIndexRoute
@@ -71,12 +80,15 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/unfinished' | '/upcoming' | '/orders/$id' | '/orders/'
+  fullPaths:
+    '/' | '/products' | '/unfinished' | '/upcoming' | '/orders/$id' | '/orders/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/unfinished' | '/upcoming' | '/' | '/orders/$id' | '/orders'
+  to:
+    '/products' | '/unfinished' | '/upcoming' | '/' | '/orders/$id' | '/orders'
   id:
     | '__root__'
     | '/_app'
+    | '/_app/products'
     | '/_app/unfinished'
     | '/_app/upcoming'
     | '/_app/'
@@ -102,6 +114,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/products': {
+      id: '/_app/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof AppProductsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/unfinished': {
@@ -136,6 +155,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppProductsRoute: typeof AppProductsRoute
   AppUnfinishedRoute: typeof AppUnfinishedRoute
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -144,6 +164,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppProductsRoute: AppProductsRoute,
   AppUnfinishedRoute: AppUnfinishedRoute,
   AppUpcomingRoute: AppUpcomingRoute,
   AppIndexRoute: AppIndexRoute,
