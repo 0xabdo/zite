@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
@@ -51,6 +51,7 @@ function OrderPage() {
     if (msg) setErrors(e => ({ ...e, [k]: msg }));
   };
 
+  const queryClient = useQueryClient();
   const save = useMutation({
     mutationFn: (final: boolean) => saveCateringOrder({ data: {
       submissionId: id, final, lastStep: step + 1, website: honeypot.current?.value || undefined,
@@ -65,6 +66,8 @@ function OrderPage() {
 
   const next = async () => {
     const e = validateStep(step, a);
+    const booked = queryClient.getQueryData<string[]>(['cateringOrders', 'bookedDates']) ?? [];
+    if (step === 1 && a.eventDate && booked.includes(a.eventDate)) e.eventDate = 'That date is already booked. Please pick another.';
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) { document.getElementById(first)?.focus(); return; }

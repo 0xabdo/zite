@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { publicFn } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { sendConfirmationEmail } from './confirmation-email.server';
+import { bookedDates } from './availability.server';
+import { ZiteError } from 'zitejs/start';
 
 const orderSchema = z.object({
   submissionId: z.string().min(8).max(64),
@@ -49,6 +51,9 @@ export const saveCateringOrder = publicFn({
     const existing = await zite.cateringOrders.findOne({ filters: { submissionId: data.submissionId } });
     if (existing && existing.status && existing.status !== 'Partial') {
       return { orderNumber: existing.orderNumber ?? null };
+    }
+    if (fields.eventDate && (await bookedDates(data.submissionId)).includes(fields.eventDate)) {
+      throw new ZiteError('CONFLICT', 'Sorry, that date was just booked. Please go back and pick another date.');
     }
     const { records } = await zite.cateringOrders.bulkCreate({
       records: [{ ...fields, status: final ? 'New' : 'Partial' }],

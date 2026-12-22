@@ -1,4 +1,6 @@
 import { format, parseISO } from 'date-fns';
+import { useQuery } from '@tanstack/react-query';
+import { listBookedDates } from '../lib/availability.functions';
 import { Input } from '@project/components/ui/input';
 import { Textarea } from '@project/components/ui/textarea';
 import { DatePicker } from '@project/components/ui/date-picker';
@@ -32,12 +34,17 @@ export function DetailsStep({ a, set, errors, blur }: Props) {
 }
 
 export function EventStep({ a, set, errors, blur }: Props) {
+  const { data: booked = [] } = useQuery({ queryKey: ['cateringOrders', 'bookedDates'], queryFn: () => listBookedDates() });
+  const today = format(new Date(), 'yyyy-MM-dd');
+  const isLocked = (d: Date) => { const k = format(d, 'yyyy-MM-dd'); return k < today || booked.includes(k); };
+  const dateTaken = a.eventDate && booked.includes(a.eventDate);
   return (
     <>
       <ChoiceGroup id="eventType" legend="What kind of event?" options={EVENT_TYPES} value={a.eventType} onChange={v => set('eventType', v as string)} variant="cards" error={errors.eventType} />
-      <Field id="eventDate" label="Event date" error={errors.eventDate}>
+      <Field id="eventDate" label="Event date" error={errors.eventDate ?? (dateTaken ? 'That date is already booked. Please pick another.' : undefined)}>
         <div id="eventDate" tabIndex={-1}>
-          <DatePicker value={a.eventDate ? parseISO(a.eventDate) : undefined} onChange={d => set('eventDate', d ? format(d, 'yyyy-MM-dd') : '')} />
+          <DatePicker value={a.eventDate ? parseISO(a.eventDate) : undefined} onChange={d => set('eventDate', d ? format(d, 'yyyy-MM-dd') : '')} disabledDays={isLocked} />
+          <p className="mt-1.5 text-xs text-muted-foreground">Greyed-out dates are already booked.</p>
         </div>
       </Field>
       <Field id="guestCount" label="Number of guests" error={errors.guestCount}>
