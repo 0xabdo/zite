@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
 import { useState } from 'react';
-import { CakeSlice, CalendarDays, ClipboardList, Hourglass, LayoutDashboard, Menu, UtensilsCrossed } from 'lucide-react';
+import { CakeSlice, CalendarDays, ClipboardList, Hourglass, LayoutDashboard, Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTitle } from '@project/components/ui/sheet';
 import { Button } from '@project/components/ui/button';
 
@@ -21,8 +21,8 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground"><UtensilsCrossed className="h-4 w-4" /></div>
-        <div><p className="font-serif text-lg font-bold leading-tight">Delixius Catering</p><p className="text-xs text-muted-foreground">Catering orders</p></div>
+        <img src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png" alt="Delixius Catering" className="h-11 w-11 rounded-lg object-cover" />
+        <div><p className="font-script text-2xl leading-tight text-primary">Delixius</p><p className="text-xs text-muted-foreground">Catering orders</p></div>
       </div>
       <nav className="space-y-1 px-3">
         {NAV.map(({ to, label, icon: Icon }) => (

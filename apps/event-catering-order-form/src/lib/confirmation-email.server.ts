@@ -24,7 +24,7 @@ function buildHtml(o: Order) {
   const table = rows.filter(([, v]) => v !== undefined && v !== '' && v !== null)
     .map(([k, v]) => `<tr><td style="padding:8px 12px;color:#6b5d55;border-bottom:1px solid #eee">${k}</td><td style="padding:8px 12px;font-weight:600;border-bottom:1px solid #eee">${esc(v)}</td></tr>`).join('');
   return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2b211c">
-<h2 style="color:#ab4a28">Thank you, ${esc(o.fullName?.split(' ')[0])}!</h2>
+<h2 style="color:#2b5c57">Thank you, ${esc(o.fullName?.split(' ')[0])}!</h2>
 <p>We've received your catering order. Your order number is <strong>#${o.orderNumber ?? ''}</strong>.</p>
 <table style="border-collapse:collapse;width:100%;font-size:14px">${table}</table>
 <p>A member of the Delixius Catering team will contact you within 1 business day to go over the menu, confirm the details and send you a quote.</p>

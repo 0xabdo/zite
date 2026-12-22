@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { CalendarHeart, ChefHat, Gem, Sparkles } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { listMenu } from '../lib/menu.functions';
+import { Reviews } from '../components/Reviews';
 
 const menuQuery = queryOptions({ queryKey: ['products', 'menu'], queryFn: () => listMenu() });
 
@@ -27,9 +28,10 @@ function Home() {
       <Gallery />
       <Menu />
       <Steps />
+      <Reviews />
       <FinalCta />
       <footer className="border-t py-10 text-center text-sm text-muted-foreground">
-        <p className="font-serif text-lg text-foreground">Delixius Catering</p>
+        <img src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png" alt="Delixius Catering" className="mx-auto h-24 w-24 rounded-xl object-cover" />
         <p className="mt-1">Elegant catering for weddings & events · © {new Date().getUTCFullYear()}</p>
       </footer>
     </div>
@@ -40,10 +42,11 @@ function SiteNav() {
   return (
     <header className="absolute inset-x-0 top-0 z-20">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <span className="font-serif text-2xl font-bold tracking-wide text-white">Delixius Catering</span>
+        <img src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png" alt="Delixius Catering" className="h-14 w-14 rounded-lg object-cover shadow-md sm:h-16 sm:w-16" />
         <nav className="flex items-center gap-5 text-sm text-white/90">
           <a href="#menu" className="hidden hover:text-white sm:inline">Menu</a>
           <a href="#how" className="hidden hover:text-white sm:inline">How it works</a>
+          <a href="#reviews" className="hidden hover:text-white md:inline">Moments</a>
           <Button asChild size="sm" className="rounded-full"><Link to="/order">Order now</Link></Button>
         </nav>
       </div>
@@ -55,10 +58,10 @@ function Hero() {
   return (
     <section className="relative min-h-[88vh] w-full overflow-hidden">
       <img src="https://images.fillout.com/960629/7jii8daznn/generated-images/aQ4U5YJgVsz5WY2jqWSAum/img_UlkSflA3liEIvyXe.jpg" alt="Candlelit wedding banquet table" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[hsl(176_35%_10%/0.85)] via-[hsl(176_35%_12%/0.5)] to-transparent" />
       <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-5 pb-16 pt-28 sm:px-8">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="max-w-2xl">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-amber-200/90">Weddings · Engagements · Celebrations</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-white/80">Weddings · Engagements · Celebrations</p>
           <h1 className="font-serif text-4xl font-bold leading-tight text-white sm:text-6xl">Elegant catering for the moments you'll remember forever</h1>
           <p className="mt-6 max-w-xl text-lg text-white/85">From intimate dinners to grand wedding receptions, Delixius Catering crafts refined menus, beautiful presentation and seamless service.</p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -168,7 +171,7 @@ function Steps() {
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {STEPS.map(([t, d], i) => (
             <motion.div key={t} {...fade} transition={{ duration: 0.6, delay: i * 0.12 }} className="text-center">
-              <div className="mx-auto font-serif text-5xl text-amber-200/80">0{i + 1}</div>
+              <div className="mx-auto text-5xl font-script text-primary-foreground/60">0{i + 1}</div>
               <h3 className="mt-4 font-serif text-xl font-semibold">{t}</h3>
               <p className="mt-2 text-sm text-background/70">{d}</p>
             </motion.div>

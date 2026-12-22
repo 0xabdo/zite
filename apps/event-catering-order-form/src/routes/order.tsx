@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, Loader2, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { Progress } from '@project/components/ui/progress';
@@ -98,8 +98,8 @@ function OrderPage() {
       <div className="mx-auto max-w-[600px]">
         {!embedded && (
           <header className="mb-8 text-center">
-            <Link to="/" className="mb-6 inline-block font-serif text-xl font-bold text-primary">Delixius Catering</Link>
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><UtensilsCrossed className="h-5 w-5" /></div>
+            <Link to="/" className="mb-4 inline-block"><img src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png" alt="Delixius Catering" className="mx-auto h-24 w-24 rounded-xl object-cover" /></Link>
+            
             <h1 className="font-serif text-3xl font-bold sm:text-4xl">Order catering from Delixius</h1>
             <p className="mt-2 text-muted-foreground">Weddings, birthdays and every celebration in between. Takes about 3 minutes.</p>
           </header>
