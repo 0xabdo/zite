@@ -86,6 +86,9 @@
        ============================================ */
   }
 }
+.branding-pill {
+    display: none !important;
+}
 
 @layer base {
   * {
