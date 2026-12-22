@@ -10,6 +10,7 @@ import {
   Clock,
   Gem,
   MessageCircle,
+  PhoneCall,
   ShieldCheck,
   Sparkles,
   UtensilsCrossed,
