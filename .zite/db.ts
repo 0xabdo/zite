@@ -112,6 +112,7 @@ export type CateringOrdersRecordType = {
   source?: string;
   /** Read-only. "Submitted At". Auto-set when record was created (ISO 8601) */
   submittedAt?: string;
+  clientIp?: string;
 };
 
 /** What you may write when creating or updating a record in the "Catering Orders" table. */
@@ -132,6 +133,7 @@ export type CateringOrdersRecordInput = {
   status: "Partial" | "New" | "Contacted" | "Confirmed" | "Completed" | "Cancelled" | string | null;
   lastStep: string | number | null;
   source: string | null;
+  clientIp: string | null;
 };
 
 /** A record in the "Products" table, as it is read back. */

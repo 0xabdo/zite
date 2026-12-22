@@ -4,6 +4,7 @@ import { zite } from 'zitejs/db';
 import { sendConfirmationEmail } from './confirmation-email.server';
 import { bookedDates } from './availability.server';
 import { ZiteError } from 'zitejs/start';
+import { clientIp, guardAgainstSpam } from './spam-guard.server';
 
 const orderSchema = z.object({
   submissionId: z.string().min(8).max(64),
@@ -55,8 +56,11 @@ export const saveCateringOrder = publicFn({
     if (fields.eventDate && (await bookedDates(data.submissionId)).includes(fields.eventDate)) {
       throw new ZiteError('CONFLICT', 'Sorry, that date was just booked. Please go back and pick another date.');
     }
+    const ip = clientIp();
+    if (fields.email) fields.email = fields.email.trim().toLowerCase();
+    await guardAgainstSpam({ ip, submissionId: data.submissionId, final, email: fields.email, phone: fields.phone });
     const { records } = await zite.cateringOrders.bulkCreate({
-      records: [{ ...fields, status: final ? 'New' : 'Partial' }],
+      records: [{ ...fields, clientIp: ip, status: final ? 'New' : 'Partial' }],
       matchOn: ['submissionId'],
     });
     const orderNumber = records[0]?.orderNumber ?? null;

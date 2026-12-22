@@ -359,6 +359,15 @@
               "displayTimeZone": false
             }
           }
+        },
+        {
+          "id": "fgfahdzebjf",
+          "sdkName": "clientIp",
+          "definition": {
+            "name": "Client IP",
+            "type": "single_line_text",
+            "template": {}
+          }
         }
       ]
     },
