@@ -14,7 +14,7 @@ import { CATEGORIES, listProducts, type Product } from '../../lib/products.funct
 const productsQuery = queryOptions({ queryKey: ['products', 'list'], queryFn: () => listProducts() });
 
 export const Route = createFileRoute('/_app/products')({
-  head: () => ({ meta: [{ title: 'Products — Weby' }] }),
+  head: () => ({ meta: [{ title: 'Products — Delixius Catering' }] }),
   loader: ({ context }) => context.queryClient.query(productsQuery),
   pendingComponent: () => <div className="grid gap-4 p-6 sm:grid-cols-3"><Skeleton className="h-64" /><Skeleton className="h-64" /><Skeleton className="h-64" /></div>,
   component: Products,

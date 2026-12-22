@@ -27,14 +27,14 @@ function buildHtml(o: Order) {
 <h2 style="color:#ab4a28">Thank you, ${esc(o.fullName?.split(' ')[0])}!</h2>
 <p>We've received your catering order. Your order number is <strong>#${o.orderNumber ?? ''}</strong>.</p>
 <table style="border-collapse:collapse;width:100%;font-size:14px">${table}</table>
-<p>A member of the Weby team will contact you within 1 business day to go over the menu, confirm the details and send you a quote.</p>
-<p>— The Weby team</p></div>`;
+<p>A member of the Delixius Catering team will contact you within 1 business day to go over the menu, confirm the details and send you a quote.</p>
+<p>— The Delixius Catering team</p></div>`;
 }
 
 export async function sendConfirmationEmail(o: Order) {
   if (!o.email) return;
   const { accessToken } = await integrations.get('gmail');
-  const subject = `Your Weby catering order #${o.orderNumber ?? ''}`;
+  const subject = `Your Delixius Catering order #${o.orderNumber ?? ''}`;
   const mime = [
     `To: ${o.email}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`,

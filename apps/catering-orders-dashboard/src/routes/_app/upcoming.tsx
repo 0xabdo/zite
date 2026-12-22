@@ -7,7 +7,7 @@ import { StatusBadge } from '../../components/Status';
 import { formatDate, ordersQuery } from '../../lib/queries';
 
 export const Route = createFileRoute('/_app/upcoming')({
-  head: () => ({ meta: [{ title: 'Upcoming events — Weby' }] }),
+  head: () => ({ meta: [{ title: 'Upcoming events — Delixius Catering' }] }),
   loader: ({ context }) => context.queryClient.query(ordersQuery),
   pendingComponent: () => <div className="p-6"><Skeleton className="h-96" /></div>,
   component: Upcoming,

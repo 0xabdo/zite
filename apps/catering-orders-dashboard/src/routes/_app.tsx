@@ -22,7 +22,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground"><UtensilsCrossed className="h-4 w-4" /></div>
-        <div><p className="font-serif text-lg font-bold leading-tight">Weby</p><p className="text-xs text-muted-foreground">Catering orders</p></div>
+        <div><p className="font-serif text-lg font-bold leading-tight">Delixius Catering</p><p className="text-xs text-muted-foreground">Catering orders</p></div>
       </div>
       <nav className="space-y-1 px-3">
         {NAV.map(({ to, label, icon: Icon }) => (
@@ -44,7 +44,7 @@ function AppLayout() {
       <aside className="hidden w-60 shrink-0 border-r bg-card md:sticky md:top-0 md:block md:h-screen"><Nav /></aside>
       <div className="flex items-center gap-2 border-b bg-card px-4 py-3 md:hidden">
         <Button variant="ghost" size="icon" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></Button>
-        <span className="font-serif font-bold">Weby</span>
+        <span className="font-serif font-bold">Delixius Catering</span>
       </div>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-64 p-0"><SheetTitle className="sr-only">Menu</SheetTitle><Nav onNavigate={() => setOpen(false)} /></SheetContent>

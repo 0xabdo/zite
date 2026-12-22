@@ -5,7 +5,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { ordersQuery } from '../../lib/queries';
 
 export const Route = createFileRoute('/_app/unfinished')({
-  head: () => ({ meta: [{ title: 'Unfinished orders — Weby' }] }),
+  head: () => ({ meta: [{ title: 'Unfinished orders — Delixius Catering' }] }),
   loader: ({ context }) => context.queryClient.query(ordersQuery),
   pendingComponent: () => <div className="p-6"><Skeleton className="h-96" /></div>,
   component: () => (

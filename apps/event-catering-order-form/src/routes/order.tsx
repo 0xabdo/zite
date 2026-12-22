@@ -12,7 +12,7 @@ import { saveCateringOrder } from '../lib/orders.functions';
 
 export const Route = createFileRoute('/order')({
   ssr: false,
-  head: () => ({ meta: [{ title: 'Order catering — Weby' }] }),
+  head: () => ({ meta: [{ title: 'Order catering — Delixius Catering' }] }),
   component: OrderPage,
 });
 
@@ -98,9 +98,9 @@ function OrderPage() {
       <div className="mx-auto max-w-[600px]">
         {!embedded && (
           <header className="mb-8 text-center">
-            <Link to="/" className="mb-6 inline-block font-serif text-xl font-bold text-primary">Weby</Link>
+            <Link to="/" className="mb-6 inline-block font-serif text-xl font-bold text-primary">Delixius Catering</Link>
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><UtensilsCrossed className="h-5 w-5" /></div>
-            <h1 className="font-serif text-3xl font-bold sm:text-4xl">Order catering from Weby</h1>
+            <h1 className="font-serif text-3xl font-bold sm:text-4xl">Order catering from Delixius</h1>
             <p className="mt-2 text-muted-foreground">Weddings, birthdays and every celebration in between. Takes about 3 minutes.</p>
           </header>
         )}

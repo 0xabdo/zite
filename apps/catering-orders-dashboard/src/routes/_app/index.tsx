@@ -5,7 +5,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { overviewQuery } from '../../lib/queries';
 
 export const Route = createFileRoute('/_app/')({
-  head: () => ({ meta: [{ title: 'Overview — Weby' }] }),
+  head: () => ({ meta: [{ title: 'Overview — Delixius Catering' }] }),
   loader: ({ context }) => context.queryClient.query(overviewQuery),
   pendingComponent: () => <div className="space-y-4 p-6"><Skeleton className="h-10 w-64" /><Skeleton className="h-72" /></div>,
   component: () => (

@@ -9,7 +9,7 @@ const menuQuery = queryOptions({ queryKey: ['products', 'menu'], queryFn: () => 
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Weby — Elegant Catering for Weddings & Events' },
+    { title: 'Delixius Catering — Elegant Catering for Weddings & Events' },
     { name: 'description', content: 'Refined catering for weddings, engagements, birthdays and private events. Request your menu in minutes.' },
   ] }),
   loader: ({ context }) => context.queryClient.query(menuQuery),
@@ -29,7 +29,7 @@ function Home() {
       <Steps />
       <FinalCta />
       <footer className="border-t py-10 text-center text-sm text-muted-foreground">
-        <p className="font-serif text-lg text-foreground">Weby</p>
+        <p className="font-serif text-lg text-foreground">Delixius Catering</p>
         <p className="mt-1">Elegant catering for weddings & events · © {new Date().getUTCFullYear()}</p>
       </footer>
     </div>
@@ -40,7 +40,7 @@ function SiteNav() {
   return (
     <header className="absolute inset-x-0 top-0 z-20">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <span className="font-serif text-2xl font-bold tracking-wide text-white">Weby</span>
+        <span className="font-serif text-2xl font-bold tracking-wide text-white">Delixius Catering</span>
         <nav className="flex items-center gap-5 text-sm text-white/90">
           <a href="#menu" className="hidden hover:text-white sm:inline">Menu</a>
           <a href="#how" className="hidden hover:text-white sm:inline">How it works</a>
@@ -60,7 +60,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="max-w-2xl">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-amber-200/90">Weddings · Engagements · Celebrations</p>
           <h1 className="font-serif text-4xl font-bold leading-tight text-white sm:text-6xl">Elegant catering for the moments you'll remember forever</h1>
-          <p className="mt-6 max-w-xl text-lg text-white/85">From intimate dinners to grand wedding receptions, Weby crafts refined menus, beautiful presentation and seamless service.</p>
+          <p className="mt-6 max-w-xl text-lg text-white/85">From intimate dinners to grand wedding receptions, Delixius Catering crafts refined menus, beautiful presentation and seamless service.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-8"><Link to="/order">Plan your menu</Link></Button>
             <Button asChild size="lg" variant="outline" className="rounded-full border-white/60 bg-transparent px-8 text-white hover:bg-white/10 hover:text-white"><a href="#menu">View our menu</a></Button>
@@ -103,7 +103,7 @@ function Gallery() {
     <section className="bg-secondary/60 py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
         <motion.div {...fade}>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">The Weby experience</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">The Delixius Catering experience</p>
           <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">Crafted with care, presented with grace</h2>
           <p className="mt-5 text-muted-foreground">Every dish is prepared fresh by our chefs and served by an attentive team, so you and your guests can simply enjoy the celebration.</p>
           <ul className="mt-6 space-y-2 text-sm">
