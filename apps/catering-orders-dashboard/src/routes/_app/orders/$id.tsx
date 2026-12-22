@@ -8,11 +8,11 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@project/components/ui/alert-dialog';
-import { StatusSelect } from '../../components/Status';
-import { deleteOrder } from '../../lib/orders.functions';
-import { formatDate, orderQuery } from '../../lib/queries';
+import { StatusSelect } from '../../../components/Status';
+import { deleteOrder } from '../../../lib/orders.functions';
+import { formatDate, orderQuery } from '../../../lib/queries';
 
-export const Route = createFileRoute('/orders/$id')({
+export const Route = createFileRoute('/_app/orders/$id')({
   ssr: 'data-only',
   loader: async ({ context, params }) => {
     const o = await context.queryClient.query(orderQuery(params.id));
@@ -37,13 +37,13 @@ function OrderDetail() {
   const navigate = useNavigate();
   const del = useMutation({
     mutationFn: () => deleteOrder({ data: { id } }),
-    onSuccess: async () => { toast.success('Order deleted'); await navigate({ to: '/' }); qc.invalidateQueries({ queryKey: ['cateringOrders'] }); },
+    onSuccess: async () => { toast.success('Order deleted'); await navigate({ to: "/orders" }); qc.invalidateQueries({ queryKey: ['cateringOrders'] }); },
     onError: e => toast.error(e.message),
   });
   if (!o) return null;
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All orders</Link>
+      <Link to="/orders" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All orders</Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-primary">Order #{o.orderNumber}</p>

@@ -23,11 +23,11 @@ function exportCsv(rows: OrderRow[]) {
   a.click();
 }
 
-export function OrdersTable() {
+export function OrdersTable({ initialStatus = "Submitted" }: { initialStatus?: string }) {
   const { data } = useSuspenseQuery(ordersQuery);
   const navigate = useNavigate();
   const [q, setQ] = useState('');
-  const [status, setStatus] = useState('Submitted');
+  const [status, setStatus] = useState(initialStatus);
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'submittedAt', desc: true });
   const [page, setPage] = useState(0);
 

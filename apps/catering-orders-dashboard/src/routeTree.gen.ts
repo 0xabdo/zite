@@ -9,68 +9,152 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as OrdersIdRouteImport } from './routes/orders/$id'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppUnfinishedRouteImport } from './routes/_app/unfinished'
+import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
+import { Route as AppOrdersIndexRouteImport } from './routes/_app/orders/index'
+import { Route as AppOrdersIdRouteImport } from './routes/_app/orders/$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrdersIdRoute = OrdersIdRouteImport.update({
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUnfinishedRoute = AppUnfinishedRouteImport.update({
+  id: '/unfinished',
+  path: '/unfinished',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUpcomingRoute = AppUpcomingRouteImport.update({
+  id: '/upcoming',
+  path: '/upcoming',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrdersIndexRoute = AppOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrdersIdRoute = AppOrdersIdRouteImport.update({
   id: '/orders/$id',
   path: '/orders/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/orders/$id': typeof OrdersIdRoute
+  '/': typeof AppIndexRoute
+  '/unfinished': typeof AppUnfinishedRoute
+  '/upcoming': typeof AppUpcomingRoute
+  '/orders/$id': typeof AppOrdersIdRoute
+  '/orders/': typeof AppOrdersIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/orders/$id': typeof OrdersIdRoute
+  '/unfinished': typeof AppUnfinishedRoute
+  '/upcoming': typeof AppUpcomingRoute
+  '/': typeof AppIndexRoute
+  '/orders/$id': typeof AppOrdersIdRoute
+  '/orders': typeof AppOrdersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/orders/$id': typeof OrdersIdRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/unfinished': typeof AppUnfinishedRoute
+  '/_app/upcoming': typeof AppUpcomingRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/orders/$id': typeof AppOrdersIdRoute
+  '/_app/orders/': typeof AppOrdersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/orders/$id'
+  fullPaths: '/' | '/unfinished' | '/upcoming' | '/orders/$id' | '/orders/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/orders/$id'
-  id: '__root__' | '/' | '/orders/$id'
+  to: '/unfinished' | '/upcoming' | '/' | '/orders/$id' | '/orders'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/unfinished'
+    | '/_app/upcoming'
+    | '/_app/'
+    | '/_app/orders/$id'
+    | '/_app/orders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  OrdersIdRoute: typeof OrdersIdRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/orders/$id': {
-      id: '/orders/$id'
+    '/_app/': {
+      id: '/_app/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/unfinished': {
+      id: '/_app/unfinished'
+      path: '/unfinished'
+      fullPath: '/unfinished'
+      preLoaderRoute: typeof AppUnfinishedRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/upcoming': {
+      id: '/_app/upcoming'
+      path: '/upcoming'
+      fullPath: '/upcoming'
+      preLoaderRoute: typeof AppUpcomingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/orders/': {
+      id: '/_app/orders/'
+      path: '/orders'
+      fullPath: '/orders/'
+      preLoaderRoute: typeof AppOrdersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/orders/$id': {
+      id: '/_app/orders/$id'
       path: '/orders/$id'
       fullPath: '/orders/$id'
-      preLoaderRoute: typeof OrdersIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppOrdersIdRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppUnfinishedRoute: typeof AppUnfinishedRoute
+  AppUpcomingRoute: typeof AppUpcomingRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppOrdersIdRoute: typeof AppOrdersIdRoute
+  AppOrdersIndexRoute: typeof AppOrdersIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppUnfinishedRoute: AppUnfinishedRoute,
+  AppUpcomingRoute: AppUpcomingRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppOrdersIdRoute: AppOrdersIdRoute,
+  AppOrdersIndexRoute: AppOrdersIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  OrdersIdRoute: OrdersIdRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
