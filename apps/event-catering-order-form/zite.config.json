@@ -1,4 +1,8 @@
 {
   "accessMode": "external",
-  "id": "svze3tuem3"
+  "id": "svze3tuem3",
+  "pwaSettings": {
+    "enabled": true,
+    "title": "Delixius Catering"
+  }
 }
