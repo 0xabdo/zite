@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 
@@ -26,7 +26,6 @@ export function Reviews() {
   const [i, setI] = useState(0);
   const n = SLIDES.length;
   const go = (d: number) => setI(p => (p + d + n) % n);
-  const at = (o: number) => (i + o + n) % n;
 
   return (
     <section id="reviews" className="overflow-hidden bg-secondary/50 py-24">
@@ -34,27 +33,33 @@ export function Reviews() {
         <p className="font-script text-4xl text-primary">Moments</p>
         <h2 className="mt-1 font-serif text-3xl font-bold sm:text-4xl">From our clients' celebrations</h2>
       </div>
-      <div className="relative mx-auto mt-12 flex h-[480px] max-w-5xl items-center justify-center sm:h-[560px]">
-        {[-1, 1].map(o => (
-          <div key={o} onClick={() => go(o)} className={cn('absolute hidden aspect-[9/16] h-[78%] cursor-pointer overflow-hidden rounded-3xl opacity-40 shadow-lg sm:block', o < 0 ? 'left-[8%] md:left-[18%]' : 'right-[8%] md:right-[18%]')}>
-            <Media slide={SLIDES[at(o)]} active={false} />
-          </div>
-        ))}
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.3}
-            onDragEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }}
-            className="relative z-10 aspect-[9/16] h-full max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border-4 border-card shadow-2xl"
-          >
-            <Media slide={SLIDES[i]} active />
-          </motion.div>
-        </AnimatePresence>
-        <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-2 z-20 rounded-full bg-card/90 p-3 text-primary shadow-md transition hover:bg-card sm:left-4"><ChevronLeft className="h-5 w-5" /></button>
-        <button aria-label="Next" onClick={() => go(1)} className="absolute right-2 z-20 rounded-full bg-card/90 p-3 text-primary shadow-md transition hover:bg-card sm:right-4"><ChevronRight className="h-5 w-5" /></button>
-      </div>
+      <motion.div
+        className="relative mx-auto mt-12 flex h-[440px] items-center justify-center sm:h-[540px]"
+        onPanEnd={(_, info) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); }}
+      >
+        {SLIDES.map((slide, d) => {
+          let o = d - i;
+          if (o > n / 2) o -= n;
+          if (o < -n / 2) o += n;
+          const a = Math.abs(o);
+          return (
+            <motion.div
+              key={d}
+              onClick={() => o !== 0 && go(o)}
+              initial={false}
+              animate={{ x: `${o * 58}%`, scale: 1 - a * 0.13, opacity: a > 3 ? 0 : 1 - a * 0.22 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+              style={{ zIndex: 10 - a }}
+              className={cn('absolute aspect-[9/16] h-full max-w-[calc(100vw-5rem)] overflow-hidden rounded-3xl shadow-xl', o === 0 ? 'border-4 border-card shadow-2xl' : 'cursor-pointer')}
+            >
+              <Media slide={slide} active={o === 0} />
+              {o !== 0 && <div className="absolute inset-0 bg-background/10" />}
+            </motion.div>
+          );
+        })}
+        <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-2 z-20 rounded-full bg-card/90 p-3 text-primary shadow-md transition hover:bg-card sm:left-6"><ChevronLeft className="h-5 w-5" /></button>
+        <button aria-label="Next" onClick={() => go(1)} className="absolute right-2 z-20 rounded-full bg-card/90 p-3 text-primary shadow-md transition hover:bg-card sm:right-6"><ChevronRight className="h-5 w-5" /></button>
+      </motion.div>
       <div className="mt-8 flex justify-center gap-2">
         {SLIDES.map((_, d) => (
           <button key={d} aria-label={`Slide ${d + 1}`} onClick={() => setI(d)} className={cn('h-2 rounded-full transition-all', d === i ? 'w-8 bg-primary' : 'w-2 bg-primary/25')} />
