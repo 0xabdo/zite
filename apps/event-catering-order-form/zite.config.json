@@ -4,5 +4,11 @@
   "pwaSettings": {
     "enabled": true,
     "title": "Delixius Catering"
+  },
+  "seoSettings": {
+    "title": "Delixius Catering",
+    "description": "",
+    "thumbnailUrl": "https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/n2ra8tN5C7tjDtvewi7FFi/hhhhh.jpg",
+    "faviconUrl": "https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/31nBFQan3dxFPkV4ggi7TB/hhhhh.jpg"
   }
 }
