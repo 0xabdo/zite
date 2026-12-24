@@ -120,26 +120,25 @@ html body [class~="branding-pill"] {
   to { transform: scaleX(1); }
 }
 
-@keyframes quiet-settle {
-  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
 .animate-hairline {
   transform-origin: left center;
   animation: hairline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-settle {
-  animation: quiet-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-hairline,
-  .animate-settle {
+  .animate-hairline {
     animation: none;
+  }
+  /* Keep SSR'd and JS-disabled entry content visible when motion is reduced. */
+  [data-entry-reveal],
+  [data-entry-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
   }
 }

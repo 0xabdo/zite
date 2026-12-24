@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 export const entryEase = [0.22, 1, 0.36, 1] as const;
@@ -25,11 +25,9 @@ export function EntryGroup({
   children: ReactNode;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
-  if (reduceMotion) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
+      data-entry-reveal
       className={className}
       initial="hidden"
       whileInView="visible"
@@ -44,23 +42,18 @@ export function EntryGroup({
 export function EntryReveal({
   children,
   className,
-  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
-  delay?: number;
 }) {
-  const reduceMotion = useReducedMotion();
-  if (reduceMotion) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
+      data-entry-reveal
       className={className}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-60px' }}
       variants={entryVariants}
-      transition={{ delay }}
     >
       {children}
     </motion.div>

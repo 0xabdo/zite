@@ -111,14 +111,12 @@ function SiteNav() {
 }
 
 function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="relative flex min-h-[96vh] w-full items-center overflow-hidden bg-[hsl(176_35%_10%)]">
+    <section data-entry-reveal className="relative flex min-h-[96vh] w-full items-center overflow-hidden bg-[hsl(176_35%_10%)]">
       <motion.img
         src="https://images.fillout.com/960629/7jii8daznn/generated-images/aQ4U5YJgVsz5WY2jqWSAum/img_UlkSflA3liEIvyXe.jpg"
         alt="Candlelit wedding banquet table"
-        initial={reduceMotion ? false : { scale: 1.07, opacity: 0.7 }}
+        initial={{ scale: 1.07, opacity: 0.7 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.8, ease: entryEase }}
         className="absolute inset-0 h-full w-full object-cover"
@@ -129,7 +127,7 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pt-36">
         <div className="max-w-4xl">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.05, ease: entryEase }}
             className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.3em] text-white/75"
@@ -142,7 +140,7 @@ function Hero() {
             <span className="block overflow-hidden">
               <motion.span
                 className="block"
-                initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)', y: 28 }}
+                initial={{ clipPath: 'inset(0 0 100% 0)', y: 28 }}
                 animate={{ clipPath: 'inset(0 0 0% 0)', y: 0 }}
                 transition={{ duration: 1.05, delay: 0.14, ease: entryEase }}
               >
@@ -152,7 +150,7 @@ function Hero() {
             <span className="block overflow-hidden">
               <motion.span
                 className="block text-[hsl(90_24%_86%)]"
-                initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)', y: 28 }}
+                initial={{ clipPath: 'inset(0 0 100% 0)', y: 28 }}
                 animate={{ clipPath: 'inset(0 0 0% 0)', y: 0 }}
                 transition={{ duration: 1.05, delay: 0.26, ease: entryEase }}
               >
@@ -162,7 +160,7 @@ function Hero() {
           </h1>
 
           <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 16, filter: 'blur(6px)' }}
+            initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.9, delay: 0.42, ease: entryEase }}
             className="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
@@ -171,7 +169,7 @@ function Hero() {
           </motion.p>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.54, ease: entryEase }}
             className="mt-11 flex flex-wrap items-center gap-8"
@@ -191,7 +189,7 @@ function Hero() {
           </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.7 }}
             className="mt-16 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-xs uppercase tracking-[0.16em] text-white/55"
@@ -282,7 +280,7 @@ function WhyDelixius() {
           />
         </EntryReveal>
 
-        <EntryReveal delay={0.08}>
+        <EntryReveal>
           <SectionLabel index="02" label="Why Delixius" />
           <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
             The kind of catering guests remember.
@@ -306,6 +304,24 @@ function WhyDelixius() {
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </EntryReveal>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-5 pb-28 sm:px-8 sm:pb-36">
+        <EntryGroup className="grid gap-4 sm:grid-cols-3">
+          {[
+            { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/8QYExEbGRXTHpyaxAtKXPH/img_xbp9AITX-LQh_e70.jpg', alt: 'Wedding dessert table' },
+            { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/trGpo1R9EE4yYF7oFv8Aq9/img_F1O3SnslamFi0-S0.jpg', alt: 'Buffet station' },
+            { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/5Qh1cXqZfMjKK3Tb9ZBsXB/img_y_yXSVh8heGp8HtG.jpg', alt: 'Canapés at cocktail hour' },
+          ].map((image) => (
+            <motion.img
+              key={image.alt}
+              variants={entryVariants}
+              src={image.src}
+              alt={image.alt}
+              className="aspect-[4/3] w-full object-cover"
+            />
+          ))}
+        </EntryGroup>
       </div>
     </section>
   );
@@ -558,7 +574,7 @@ function MobileStickyCta() {
         show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
       )}
     >
-      <div className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-4 px-5 py-3">
+      <div className={cn('mx-auto flex max-w-md items-center justify-between gap-4 px-5 py-3', show ? 'pointer-events-auto' : 'pointer-events-none')}>
         <span className="text-xs uppercase tracking-[0.16em] text-foreground">Ready to plan your event?</span>
         <Button asChild className="h-9 rounded-none bg-primary px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90">
           <Link to="/order">Order now</Link>
