@@ -18,6 +18,29 @@ export const entryStagger: Variants = {
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.04 } },
 };
 
+export function EntryGroup({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return <div className={className}>{children}</div>;
+
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: '-60px' }}
+      variants={entryStagger}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function EntryReveal({
   children,
   className,

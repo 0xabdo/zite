@@ -7,7 +7,7 @@ const appDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(appDir, rel), 'utf8');
 const task = Number(process.argv[2] ?? 1);
 
-if (task === 1) {
+if (task >= 1) {
   const css = read('src/index.css');
 
   assert.match(css, /--background:\s*40 33% 96%;/, 'theme --background must stay');
@@ -19,7 +19,7 @@ if (task === 1) {
   console.log('Task 1 CSS checks: PASS');
 }
 
-if (task === 2) {
+if (task >= 2) {
   const motion = read('src/components/EntryMotion.tsx');
 
   assert.match(motion, /export const entryVariants/, 'entryVariants must be exported');
@@ -29,4 +29,36 @@ if (task === 2) {
   assert.match(motion, /viewport=\{\{ once: true/, 'scroll reveal must run once');
   assert.match(motion, /if \(reduceMotion\) return <div/, 'reduced motion must avoid opacity-0 traps');
   console.log('Task 2 entry motion checks: PASS');
+}
+
+if (task >= 3) {
+  const page = read('src/routes/index.tsx');
+
+  assert.match(page, /from '\.\.\/components\/EntryMotion'/, 'route must consume shared entry motion');
+  assert.match(page, /EntryReveal/, 'route must use EntryReveal');
+  assert.match(page, /EntryGroup/, 'route must use EntryGroup');
+  assert.match(page, /useReducedMotion\(\)/, 'hero must respect reduced motion');
+  assert.match(page, /clipPath/, 'hero must have clip-path entry reveal');
+  assert.match(page, /data\.length === 0/, 'menu empty state must be handled');
+
+  for (const forbidden of ['shadow-', 'rounded-3xl', 'blur-2xl', 'h-13', 'animate={{ y: [']) {
+    assert.ok(!page.includes(forbidden), `minimal page must not contain ${forbidden}`);
+  }
+  for (const anchor of ['id="trust"', 'id="why"', 'id="menu"', 'id="how"', 'id="faq"']) {
+    assert.ok(page.includes(anchor), `missing anchor ${anchor}`);
+  }
+  assert.match(page, /scroll-mt-24/, 'scroll targets must clear fixed nav');
+
+  const orderLinks = page.match(/to="\/order"/g) ?? [];
+  assert.ok(orderLinks.length >= 4, `expected at least 4 /order links, got ${orderLinks.length}`);
+
+  const sectionOrder = ['Hero', 'TrustStrip', 'Occasions', 'WhyDelixius', 'Menu', 'Steps', 'Faq', 'Reviews', 'ContactBand', 'SiteFooter', 'MobileStickyCta'];
+  let lastIndex = -1;
+  for (const name of sectionOrder) {
+    const idx = page.indexOf(`<${name} />`);
+    assert.ok(idx > lastIndex, `${name} must be rendered in spec order`);
+    lastIndex = idx;
+  }
+
+  console.log('Task 3 minimal route checks: PASS');
 }

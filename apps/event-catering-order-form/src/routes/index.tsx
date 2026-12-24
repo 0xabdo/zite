@@ -1,23 +1,11 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import {
-  ArrowRight,
-  CalendarHeart,
-  CheckCircle2,
-  ChefHat,
-  ChevronDown,
-  Clock,
-  Gem,
-  MessageCircle,
-  PhoneCall,
-  ShieldCheck,
-  Sparkles,
-  UtensilsCrossed,
-} from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
+import { EntryGroup, EntryReveal, entryEase, entryVariants } from '../components/EntryMotion';
 import { listMenu } from '../lib/menu.functions';
 import { Reviews } from '../components/Reviews';
 
@@ -34,52 +22,15 @@ export const Route = createFileRoute('/')({
   component: Home,
 });
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const LOGO = 'https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png';
 
-const reveal = {
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.7, ease },
-} as const;
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease } },
-};
-
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = 'center',
-  light = false,
-}: {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  align?: 'center' | 'left';
-  light?: boolean;
-}) {
+function SectionLabel({ index, label }: { index: string; label: string }) {
   return (
-    <motion.div {...reveal} className={cn('max-w-2xl', align === 'center' ? 'mx-auto text-center' : '')}>
-      <p className={cn('text-xs font-semibold uppercase tracking-[0.3em]', light ? 'text-[hsl(150_25%_78%)]' : 'text-primary')}>
-        {eyebrow}
-      </p>
-      <h2 className={cn('mt-3 font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl', light ? 'text-white' : 'text-foreground')}>
-        {title}
-      </h2>
-      {description && (
-        <p className={cn('mt-5 text-base leading-relaxed sm:text-lg', light ? 'text-white/[0.72]' : 'text-muted-foreground')}>
-          {description}
-        </p>
-      )}
-    </motion.div>
+    <p className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.28em] text-primary">
+      <span>{index}</span>
+      <span className="h-px w-8 bg-primary/40" />
+      <span>{label}</span>
+    </p>
   );
 }
 
@@ -92,7 +43,6 @@ function Home() {
         <TrustStrip />
         <Occasions />
         <WhyDelixius />
-        <Gallery />
         <Menu />
         <Steps />
         <Faq />
@@ -108,7 +58,7 @@ function Home() {
 function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 32);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -124,38 +74,34 @@ function SiteNav() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 transition-all duration-300',
-        scrolled ? 'border-b bg-background/[0.88] shadow-sm backdrop-blur-xl' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500',
+        scrolled ? 'border-border bg-background/95 backdrop-blur-sm' : 'border-white/15 bg-transparent',
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 sm:py-4">
-        <a href="#" className="group flex items-center gap-3" aria-label="Delixius Catering home">
-          <img
-            src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png"
-            alt="Delixius Catering"
-            className={cn('rounded-xl object-cover shadow-md transition-all duration-300', scrolled ? 'h-11 w-11' : 'h-14 w-14 sm:h-16 sm:w-16')}
-          />
-          <span className={cn('hidden font-serif text-lg font-semibold tracking-wide transition-colors sm:block', scrolled ? 'text-foreground' : 'text-white')}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="#" className="flex items-center gap-3" aria-label="Delixius Catering home">
+          <img src={LOGO} alt="Delixius Catering" className="h-9 w-9 object-cover" />
+          <span className={cn('font-serif text-xl tracking-wide transition-colors', scrolled ? 'text-foreground' : 'text-white')}>
             Delixius
           </span>
         </a>
-        <nav className="flex items-center gap-2 sm:gap-5">
+        <nav className="flex items-center gap-6 sm:gap-8">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={cn(
-                'hidden rounded-full px-1 py-1 text-sm font-medium transition-colors duration-200 md:inline-flex',
-                scrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/85 hover:text-white',
+                'hidden text-xs font-medium uppercase tracking-[0.16em] transition-colors md:inline',
+                scrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/75 hover:text-white',
               )}
             >
               {l.label}
             </a>
           ))}
-          <Button asChild size="sm" className="group rounded-full px-5 shadow-md">
+          <Button asChild className="h-9 rounded-none bg-primary px-5 text-xs font-medium uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90">
             <Link to="/order">
-              Plan your menu
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              Order now
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Button>
         </nav>
@@ -165,191 +111,154 @@ function SiteNav() {
 }
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.5, 0.72]);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section ref={ref} className="relative min-h-[94vh] w-full overflow-hidden bg-[hsl(176_35%_10%)]">
-      <motion.div style={{ y: imageY }} className="absolute inset-0 scale-[1.08]">
-        <img
-          src="https://images.fillout.com/960629/7jii8daznn/generated-images/aQ4U5YJgVsz5WY2jqWSAum/img_UlkSflA3liEIvyXe.jpg"
-          alt="Candlelit wedding banquet table"
-          className="h-full w-full object-cover"
-        />
-      </motion.div>
-      <motion.div style={{ opacity: overlayOpacity }} className="absolute inset-0 bg-[hsl(176_35%_10%)]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[hsl(176_35%_8%/0.92)] via-[hsl(176_35%_10%/0.55)] to-[hsl(176_35%_10%/0.15)]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[hsl(176_35%_8%/0.7)] via-transparent to-[hsl(176_35%_8%/0.2)]" />
+    <section className="relative flex min-h-[96vh] w-full items-center overflow-hidden bg-[hsl(176_35%_10%)]">
+      <motion.img
+        src="https://images.fillout.com/960629/7jii8daznn/generated-images/aQ4U5YJgVsz5WY2jqWSAum/img_UlkSflA3liEIvyXe.jpg"
+        alt="Candlelit wedding banquet table"
+        initial={reduceMotion ? false : { scale: 1.07, opacity: 0.7 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: entryEase }}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-[hsl(176_35%_10%/0.62)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[hsl(176_35%_8%/0.88)] via-[hsl(176_35%_10%/0.4)] to-transparent" />
 
-      <motion.div style={{ y: contentY }} className="relative mx-auto flex min-h-[94vh] max-w-7xl flex-col justify-center px-5 pb-20 pt-32 sm:px-8">
-        <div className="max-w-3xl">
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pt-36">
+        <div className="max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/90 backdrop-blur-sm"
+            transition={{ duration: 0.7, delay: 0.05, ease: entryEase }}
+            className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.3em] text-white/75"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[hsl(150_35%_72%)]" />
-            Weddings · Engagements · Celebrations
+            <span className="animate-hairline h-px w-10 bg-white/60" />
+            <span>Weddings · Engagements · Celebrations</span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1, ease }}
-            className="font-serif text-4xl font-bold leading-[1.08] text-white sm:text-6xl lg:text-7xl"
-          >
-            Elegant catering for
-            <span className="mt-1 block text-[hsl(90_25%_86%)]">moments that matter.</span>
-          </motion.h1>
+          <h1 className="mt-8 font-serif text-5xl font-medium leading-[1.02] tracking-tight text-white sm:text-7xl lg:text-[5.75rem]">
+            <span className="block overflow-hidden">
+              <motion.span
+                className="block"
+                initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)', y: 28 }}
+                animate={{ clipPath: 'inset(0 0 0% 0)', y: 0 }}
+                transition={{ duration: 1.05, delay: 0.14, ease: entryEase }}
+              >
+                Elegant catering
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden">
+              <motion.span
+                className="block text-[hsl(90_24%_86%)]"
+                initial={reduceMotion ? false : { clipPath: 'inset(0 0 100% 0)', y: 28 }}
+                animate={{ clipPath: 'inset(0 0 0% 0)', y: 0 }}
+                transition={{ duration: 1.05, delay: 0.26, ease: entryEase }}
+              >
+                for moments that matter.
+              </motion.span>
+            </span>
+          </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.22, ease }}
-            className="mt-7 max-w-xl text-base leading-relaxed text-white/[0.82] sm:text-lg"
+            initial={reduceMotion ? false : { opacity: 0, y: 16, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.9, delay: 0.42, ease: entryEase }}
+            className="mt-8 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
-            From intimate gatherings to grand receptions, Delixius crafts refined menus, beautiful presentation, and seamless service — so you can be fully present.
+            From intimate dinners to grand receptions, Delixius crafts refined menus, beautiful presentation, and seamless service — so you can simply be present.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.34, ease }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.8, delay: 0.54, ease: entryEase }}
+            className="mt-11 flex flex-wrap items-center gap-8"
           >
-            <Button asChild size="lg" className="group rounded-full px-8 py-6 text-base shadow-lg shadow-black/20">
+            <Button asChild className="group h-12 rounded-none bg-primary-foreground px-9 text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(176_35%_12%)] hover:bg-white">
               <Link to="/order">
                 Plan your menu
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="rounded-full border-white/35 bg-white/5 px-8 py-6 text-base text-white backdrop-blur-sm hover:bg-white/[0.12] hover:text-white"
+            <a
+              href="#menu"
+              className="border-b border-white/40 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-white hover:text-white"
             >
-              <a href="#menu">Explore the menu</a>
-            </Button>
+              Explore the menu
+            </a>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.55 }}
-            className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/75"
+            transition={{ duration: 1, delay: 0.7 }}
+            className="mt-16 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-xs uppercase tracking-[0.16em] text-white/55"
           >
-            {['Tailored to your event', 'Fresh, made-to-order dishes', 'Careful setup & service'].map((item) => (
-              <span key={item} className="inline-flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[hsl(150_30%_75%)]" />
-                {item}
-              </span>
-            ))}
+            <span>Tailored to your event</span>
+            <span>Fresh, made to order</span>
+            <span>Setup &amp; service</span>
           </motion.div>
         </div>
-      </motion.div>
-
-      <motion.a
-        href="#trust"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-white/70 transition-colors hover:text-white sm:flex"
-        aria-label="Scroll to content"
-      >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.35em]">Scroll</span>
-        <span className="flex h-10 w-6 items-start justify-center rounded-full border border-white/35 p-1">
-          <motion.span
-            animate={{ y: [0, 10, 0], opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-1.5 w-1.5 rounded-full bg-white"
-          />
-        </span>
-      </motion.a>
+      </div>
     </section>
   );
 }
 
 const TRUST_ITEMS = [
-  { icon: UtensilsCrossed, title: 'Tailored menus', text: 'Built around your taste, guests, and occasion.' },
-  { icon: ShieldCheck, title: 'Fresh & made to order', text: 'Prepared with care for quality you can feel.' },
-  { icon: Sparkles, title: 'Beautiful presentation', text: 'Details styled to match the mood of your day.' },
-  { icon: Clock, title: 'Personal proposal', text: 'We follow up with a clear plan for your event.' },
+  { n: '01', title: 'Tailored menus', text: 'Built around your taste, guests, and occasion.' },
+  { n: '02', title: 'Fresh & made to order', text: 'Prepared with care for quality you can feel.' },
+  { n: '03', title: 'Beautiful presentation', text: 'Details styled to match the mood of your day.' },
+  { n: '04', title: 'Personal proposal', text: 'A clear plan and quote for your event.' },
 ];
 
 function TrustStrip() {
   return (
-    <section id="trust" className="border-y bg-card/70">
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:gap-8 lg:py-12">
-        {TRUST_ITEMS.map((item, i) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.55, delay: i * 0.08, ease }}
-              className="flex gap-4"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10">
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
+    <section id="trust" className="scroll-mt-24 border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <EntryGroup className="grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
+          {TRUST_ITEMS.map((item) => (
+            <motion.div key={item.n} variants={entryVariants} className="border-t border-border py-10 lg:border-t-0 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
+              <p className="text-[11px] tracking-[0.25em] text-primary">{item.n}</p>
+              <h3 className="mt-4 font-serif text-xl font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
             </motion.div>
-          );
-        })}
+          ))}
+        </EntryGroup>
       </div>
     </section>
   );
 }
 
 const OCCASIONS = [
-  { icon: Gem, title: 'Weddings', text: 'Plated dinners, lavish buffets and stunning cakes for your big day.' },
-  { icon: Sparkles, title: 'Engagements', text: 'Graceful cocktail hours with canapés and refined sweets.' },
-  { icon: CalendarHeart, title: 'Birthdays', text: 'Joyful spreads for every age, styled to your theme.' },
-  { icon: ChefHat, title: 'Corporate & private', text: 'Polished service for galas, launches and gatherings.' },
+  { n: '01', title: 'Weddings', text: 'Plated dinners, lavish buffets, and stunning cakes for your big day.' },
+  { n: '02', title: 'Engagements', text: 'Graceful cocktail hours with canapés and refined sweets.' },
+  { n: '03', title: 'Birthdays', text: 'Joyful spreads for every age, styled to your theme.' },
+  { n: '04', title: 'Corporate & private', text: 'Polished service for galas, launches, and gatherings.' },
 ];
 
 function Occasions() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
-      <SectionHeading
-        eyebrow="What we cater"
-        title="Every celebration, beautifully served"
-        description="Whatever the occasion, we bring the food, the feel, and the calm behind the scenes."
-      />
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-60px' }}
-        className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        {OCCASIONS.map(({ icon: Icon, title, text }) => (
-          <motion.div
-            key={title}
-            variants={fadeUp}
-            whileHover={{ y: -6 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-            className="group rounded-3xl border bg-card p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-primary ring-1 ring-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
-              <Icon className="h-5 w-5" />
+    <section className="mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
+      <EntryReveal>
+        <SectionLabel index="01" label="What we cater" />
+        <h2 className="mt-6 max-w-3xl font-serif text-4xl font-medium leading-[1.1] tracking-tight sm:text-6xl">
+          Every celebration, beautifully served.
+        </h2>
+      </EntryReveal>
+
+      <EntryGroup className="mt-16 grid gap-x-14 gap-y-12 sm:grid-cols-2">
+        {OCCASIONS.map((item) => (
+          <motion.div key={item.n} variants={entryVariants} className="group border-t border-border pt-7 transition-colors duration-300 hover:border-primary">
+            <div className="flex items-baseline gap-5">
+              <span className="text-xs tracking-[0.25em] text-primary">{item.n}</span>
+              <h3 className="font-serif text-3xl font-medium text-foreground">{item.title}</h3>
             </div>
-            <h3 className="mt-6 font-serif text-2xl font-semibold text-foreground">{title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            <div className="mt-6 h-px w-10 bg-primary/20 transition-all duration-300 group-hover:w-16 group-hover:bg-primary/50" />
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground sm:pl-11">{item.text}</p>
           </motion.div>
         ))}
-      </motion.div>
+      </EntryGroup>
     </section>
   );
 }
@@ -358,281 +267,148 @@ const WHY_POINTS = [
   'Menus tailored to your taste, guest count, and budget',
   'Fresh preparation with thoughtful presentation',
   'Options for vegetarian, vegan, and allergy-friendly needs',
-  'A calm, full-service team that handles the details',
+  'A calm, attentive team that handles setup and service',
 ];
 
 function WhyDelixius() {
   return (
-    <section id="why" className="scroll-mt-24 bg-secondary/45 py-24 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.75, ease }}
-          className="relative"
-        >
-          <div className="absolute -left-4 -top-4 hidden h-24 w-24 rounded-3xl border border-primary/15 bg-primary/5 lg:block" />
+    <section id="why" className="scroll-mt-24 border-y border-border">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-28 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-36">
+        <EntryReveal>
           <img
             src="https://images.fillout.com/960629/7jii8daznn/generated-images/m5pseMFiWhvqiUfRyeEMVZ/img_teaNRxLkmRZpkZIi.jpg"
             alt="Plated gourmet course"
-            className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl"
+            className="aspect-[4/5] w-full object-cover"
           />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.25, ease }}
-            className="absolute -bottom-6 -right-2 rounded-2xl border bg-card/95 px-6 py-5 shadow-xl backdrop-blur sm:-right-6"
-          >
-            <p className="font-script text-3xl text-primary">Made with care</p>
-            <p className="mt-1 text-sm text-muted-foreground">From first bite to final detail.</p>
-          </motion.div>
-        </motion.div>
+        </EntryReveal>
 
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.75, ease }}
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Why Delixius</p>
-          <h2 className="mt-3 font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            The kind of catering guests remember
+        <EntryReveal delay={0.08}>
+          <SectionLabel index="02" label="Why Delixius" />
+          <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+            The kind of catering guests remember.
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Great food matters â€” but so does the feeling. We combine thoughtful menus with warm, organized service so your celebration flows beautifully.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Great food matters — but so does the feeling. We pair thoughtful menus with warm, organized service so your celebration flows beautifully.
           </p>
-          <ul className="mt-8 space-y-4">
-            {WHY_POINTS.map((point, i) => (
-              <motion.li
-                key={point}
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 + i * 0.08, ease }}
-                className="flex items-start gap-3"
-              >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                </span>
-                <span className="text-sm leading-relaxed text-foreground/85 sm:text-base">{point}</span>
-              </motion.li>
+          <ul className="mt-10 border-t border-border">
+            {WHY_POINTS.map((point) => (
+              <li key={point} className="flex gap-5 border-b border-border py-4 text-sm leading-relaxed text-foreground sm:text-base">
+                <span className="text-primary">—</span>
+                <span>{point}</span>
+              </li>
             ))}
           </ul>
-          <div className="mt-10">
-            <Button asChild variant="outline" className="group rounded-full px-6">
-              <a href="#menu">
-                See what we serve
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-function Gallery() {
-  const images = [
-    { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/8QYExEbGRXTHpyaxAtKXPH/img_xbp9AITX-LQh_e70.jpg', alt: 'Wedding dessert table', className: 'sm:row-span-2 sm:aspect-auto' },
-    { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/trGpo1R9EE4yYF7oFv8Aq9/img_F1O3SnslamFi0-S0.jpg', alt: 'Buffet station', className: '' },
-    { src: 'https://images.fillout.com/960629/7jii8daznn/generated-images/5Qh1cXqZfMjKK3Tb9ZBsXB/img_y_yXSVh8heGp8HtG.jpg', alt: 'CanapÃ©s at cocktail hour', className: '' },
-  ];
-
-  return (
-    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
-      <div className="grid items-end gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
-        <SectionHeading
-          eyebrow="The Delixius experience"
-          title="Crafted with care, presented with grace"
-          description="Every dish is prepared fresh and served by an attentive team, so you and your guests can simply enjoy the celebration."
-          align="left"
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease }}
-          className="flex flex-wrap gap-3 lg:justify-end"
-        >
-          {['Tailored menus', 'Dietary-friendly options', 'Setup & clean-up'].map((tag) => (
-            <span key={tag} className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm text-muted-foreground shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary/60" />
-              {tag}
-            </span>
-          ))}
-        </motion.div>
-      </div>
-
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-60px' }}
-        className="mt-12 grid gap-4 sm:grid-cols-2 sm:grid-rows-2"
-      >
-        {images.map((img, i) => (
-          <motion.div
-            key={img.alt}
-            variants={fadeUp}
-            className={cn('group relative overflow-hidden rounded-[1.75rem]', img.className, i === 0 ? 'min-h-[320px]' : 'aspect-[4/3]')}
+          <a
+            href="#menu"
+            className="group mt-10 inline-flex items-center gap-3 border-b border-primary pb-1 text-xs font-medium uppercase tracking-[0.2em] text-primary"
           >
-            <img
-              src={img.src}
-              alt={img.alt}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[hsl(176_35%_10%/0.35)] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-          </motion.div>
-        ))}
-      </motion.div>
+            See what we serve
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </EntryReveal>
+      </div>
     </section>
   );
 }
 
 function Menu() {
   const { data } = useSuspenseQuery(menuQuery);
+
   return (
-    <section id="menu" className="scroll-mt-24 bg-secondary/40 py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Our menu"
-          title="A taste of what we serve"
-          description="A curated selection to inspire your event â€” and we can tailor it to fit your vision."
-        />
+    <section id="menu" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
+      <EntryReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <SectionLabel index="03" label="Our menu" />
+          <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] tracking-tight sm:text-6xl">
+            A taste of what we serve.
+          </h2>
+        </div>
+        <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+          A curated selection to inspire your event — tailored around your occasion and guests.
+        </p>
+      </EntryReveal>
 
-        {data.length === 0 ? (
-          <motion.div {...reveal} className="mx-auto mt-12 max-w-xl rounded-3xl border bg-card p-10 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <UtensilsCrossed className="h-6 w-6" />
-            </div>
-            <h3 className="mt-5 font-serif text-2xl font-semibold">Your menu, your way</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Our menu is being refreshed â€” tell us what youâ€™d love and weâ€™ll build a proposal around it.
-            </p>
-            <Button asChild className="mt-6 rounded-full px-6">
-              <Link to="/order">Start your order</Link>
-            </Button>
-          </motion.div>
-        ) : (
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: '-60px' }}
-            className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {data.map((p) => (
-              <motion.article
-                key={p.id}
-                variants={fadeUp}
-                whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="group overflow-hidden rounded-3xl border bg-card shadow-sm transition-shadow duration-300 hover:shadow-xl"
-              >
-                {p.imageUrl ? (
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={p.imageUrl}
-                      alt={p.name}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  </div>
-                ) : (
-                  <div className="flex aspect-[4/3] w-full items-center justify-center bg-accent/60 text-primary/40">
-                    <UtensilsCrossed className="h-10 w-10" />
-                  </div>
-                )}
-                <div className="p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">{p.category}</p>
-                      <h3 className="mt-2 font-serif text-2xl font-semibold leading-tight text-foreground">{p.name}</h3>
-                    </div>
-                    {p.price != null && (
-                      <div className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-right">
-                        <span className="text-sm font-semibold text-foreground">{p.price.toLocaleString('en-US')} EGP</span>
-                        <span className="ml-1 text-xs text-muted-foreground">{p.priceUnit.toLowerCase()}</span>
-                      </div>
-                    )}
-                  </div>
-                  {p.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>}
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        )}
-
-        <motion.div {...reveal} className="mt-12 flex justify-center">
-          <Button asChild size="lg" className="group rounded-full px-8">
-            <Link to="/order">
-              Build your menu
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+      {data.length === 0 ? (
+        <EntryReveal className="mt-16 border-t border-border pt-10">
+          <p className="font-serif text-3xl font-medium">Your menu, your way.</p>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+            Our menu is being refreshed — tell us what you’d love and we’ll build a proposal around it.
+          </p>
+          <Button asChild className="mt-7 h-11 rounded-none bg-primary px-8 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground hover:bg-primary/90">
+            <Link to="/order">Start your order</Link>
           </Button>
-        </motion.div>
-      </div>
+        </EntryReveal>
+      ) : (
+        <EntryGroup className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {data.map((p) => (
+            <motion.article key={p.id} variants={entryVariants} className="group border-t border-border pt-6">
+              {p.imageUrl && (
+                <div className="mb-6 overflow-hidden">
+                  <img
+                    src={p.imageUrl}
+                    alt={p.name}
+                    className="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-primary">{p.category}</p>
+              <div className="mt-2 flex items-baseline justify-between gap-4">
+                <h3 className="font-serif text-2xl font-medium leading-tight text-foreground">{p.name}</h3>
+                {p.price != null && (
+                  <span className="shrink-0 text-sm font-medium text-foreground">
+                    {p.price.toLocaleString('en-US')} EGP
+                    <span className="ml-1 text-xs font-normal text-muted-foreground">{p.priceUnit.toLowerCase()}</span>
+                  </span>
+                )}
+              </div>
+              {p.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>}
+            </motion.article>
+          ))}
+        </EntryGroup>
+      )}
+
+      <EntryReveal className="mt-16 flex justify-center">
+        <Button asChild className="group h-12 rounded-none bg-primary px-10 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground hover:bg-primary/90">
+          <Link to="/order">
+            Build your menu
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </Button>
+      </EntryReveal>
     </section>
   );
 }
 
 const STEPS = [
-  {
-    title: 'Tell us about your event',
-    text: 'Share the date, guest count, and the dishes you love â€” it only takes a few minutes.',
-    icon: MessageCircle,
-  },
-  {
-    title: 'We craft your proposal',
-    text: 'Our team reviews your request and comes back with a tailored menu and clear next steps.',
-    icon: ChefHat,
-  },
-  {
-    title: 'Celebrate, stress-free',
-    text: 'We handle the food, setup, and service so you can focus on the people who matter.',
-    icon: Sparkles,
-  },
+  { n: '01', title: 'Tell us about your event', text: 'Share the date, guest count, and the dishes you love — it takes a few minutes.' },
+  { n: '02', title: 'We craft your proposal', text: 'Our team reviews your request and returns with a tailored menu and clear next steps.' },
+  { n: '03', title: 'Celebrate, stress-free', text: 'We handle the food, setup, and service so you can focus on your guests.' },
 ];
 
 function Steps() {
   return (
-    <section id="how" className="scroll-mt-24 bg-foreground py-24 text-background sm:py-28">
+    <section id="how" className="scroll-mt-24 bg-foreground py-28 text-background sm:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="How it works"
-          title="Simple planning, beautiful results"
-          description="A smooth process from your first idea to a table your guests will love."
-          light
-        />
+        <EntryReveal>
+          <p className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[hsl(150_25%_78%)]">
+            <span>04</span>
+            <span className="h-px w-8 bg-white/40" />
+            <span>How it works</span>
+          </p>
+          <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-6xl">
+            Simple planning, beautiful results.
+          </h2>
+        </EntryReveal>
 
-        <div className="relative mt-16 grid gap-8 md:grid-cols-3 md:gap-6">
-          <div className="absolute left-0 right-0 top-10 hidden h-px bg-white/10 md:block" />
-          {STEPS.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.65, delay: i * 0.12, ease }}
-                className="relative"
-              >
-                <div className="relative z-10 flex items-center gap-4 md:flex-col md:items-start">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[hsl(90_25%_86%)] backdrop-blur-sm">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <span className="font-script text-4xl text-white/25 md:absolute md:-top-2 md:right-4 md:text-5xl">0{i + 1}</span>
-                </div>
-                <h3 className="mt-6 font-serif text-2xl font-semibold text-white">{step.title}</h3>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/[0.68] sm:text-base">{step.text}</p>
-              </motion.div>
-            );
-          })}
-        </div>
+        <EntryGroup className="mt-16 grid gap-10 md:grid-cols-3 md:gap-12">
+          {STEPS.map((step) => (
+            <motion.div key={step.n} variants={entryVariants} className="border-t border-white/20 pt-7">
+              <p className="font-script text-5xl text-white/35">{step.n}</p>
+              <h3 className="mt-6 font-serif text-2xl font-medium text-white">{step.title}</h3>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/65">{step.text}</p>
+            </motion.div>
+          ))}
+        </EntryGroup>
       </div>
     </section>
   );
@@ -641,66 +417,55 @@ function Steps() {
 const FAQS = [
   {
     q: 'How far in advance should I place my order?',
-    a: 'The earlier the better â€” especially for weddings and large events. Share your date as soon as you can and weâ€™ll confirm availability and next steps.',
+    a: 'The earlier the better — especially for weddings and large events. Share your date as soon as you can and we’ll confirm availability and next steps.',
   },
   {
     q: 'Can you accommodate dietary needs or allergies?',
-    a: 'Yes. Let us know about allergies, vegetarian, vegan, or other preferences in your order, and weâ€™ll tailor the menu accordingly.',
+    a: 'Yes. Let us know about allergies, vegetarian, vegan, or other preferences in your order, and we’ll tailor the menu accordingly.',
   },
   {
     q: 'Do you offer a custom menu and quote?',
-    a: 'Absolutely. Every event is different. Once you submit your request, weâ€™ll prepare a personal proposal based on your selections and guest count.',
+    a: 'Absolutely. Every event is different. Once you submit your request, we’ll prepare a personal proposal based on your selections and guest count.',
   },
   {
     q: 'Do you handle setup and service?',
-    a: 'We can support your event with professional setup and service so everything feels smooth and well-presented. Include your needs in the order form.',
+    a: 'We can support your event with setup and service so everything feels smooth and well-presented. Include your needs in the order form.',
   },
 ];
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="faq" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Answers before you order"
-            description="A few quick details to help you plan with confidence. Still unsure? Send your request and weâ€™ll guide you."
-            align="left"
-          />
-          <motion.div {...reveal} className="mt-8 rounded-3xl border bg-secondary/40 p-6">
-            <p className="font-serif text-xl font-semibold text-foreground">Ready when you are</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Tell us what youâ€™re planning â€” weâ€™ll take it from there with a menu that fits.
-            </p>
-            <Button asChild className="mt-5 rounded-full px-6">
-              <Link to="/order">Start your order</Link>
-            </Button>
-          </motion.div>
-        </div>
+    <section id="faq" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
+      <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <EntryReveal>
+          <SectionLabel index="05" label="FAQ" />
+          <h2 className="mt-6 font-serif text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+            Answers before you order.
+          </h2>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base">
+            A few quick details to help you plan with confidence. Still unsure? Send your request and we’ll guide you.
+          </p>
+          <Button asChild className="mt-9 h-11 rounded-none bg-primary px-8 text-xs font-medium uppercase tracking-[0.18em] text-primary-foreground hover:bg-primary/90">
+            <Link to="/order">Start your order</Link>
+          </Button>
+        </EntryReveal>
 
-        <div className="space-y-4">
+        <EntryGroup className="border-t border-border">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             return (
-              <motion.div
-                key={item.q}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease }}
-                className={cn('overflow-hidden rounded-2xl border bg-card transition-shadow duration-300', isOpen ? 'shadow-md' : 'shadow-sm')}
-              >
+              <motion.div key={item.q} variants={entryVariants} className="border-b border-border">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-serif text-lg font-semibold leading-snug text-foreground sm:text-xl">{item.q}</span>
-                  <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-transform duration-300', isOpen && 'rotate-180')}>
+                  <span className="font-serif text-xl font-medium leading-snug text-foreground sm:text-2xl">{item.q}</span>
+                  <span className={cn('shrink-0 text-primary transition-transform duration-300', isOpen && 'rotate-180')}>
                     <ChevronDown className="h-4 w-4" />
                   </span>
                 </button>
@@ -710,16 +475,16 @@ function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease }}
+                      transition={{ duration: reduceMotion ? 0 : 0.3, ease: entryEase }}
                     >
-                      <p className="px-6 pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.a}</p>
+                      <p className="max-w-xl pb-6 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </motion.div>
             );
           })}
-        </div>
+        </EntryGroup>
       </div>
     </section>
   );
@@ -727,75 +492,51 @@ function Faq() {
 
 function ContactBand() {
   return (
-    <section className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-28">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_hsl(var(--accent))_0%,_transparent_65%)]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-border" />
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border bg-card px-6 py-12 shadow-xl sm:px-12 sm:py-16">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5 blur-2xl" />
-        <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-primary/5 blur-2xl" />
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease }}
-          className="relative mx-auto max-w-3xl text-center"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Letâ€™s plan your event</p>
-          <h2 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-5xl">
-            Make your day unforgettable
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Share a few details and weâ€™ll come back with a thoughtful proposal â€” tailored to your occasion, your guests, and your taste.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild size="lg" className="group rounded-full px-10 py-6 text-base shadow-lg">
-              <Link to="/order">
-                Start your order
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </Button>
-            <a
-              href="#faq"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <PhoneCall className="h-4 w-4" />
-              Have a question? Read the FAQ
-            </a>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> Takes just a few minutes</span>
-            <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> No commitment to submit</span>
-          </div>
-        </motion.div>
-      </div>
+    <section className="border-t border-border px-5 py-28 sm:px-8 sm:py-36">
+      <EntryReveal className="mx-auto max-w-4xl text-center">
+        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-primary">Let’s plan your event</p>
+        <h2 className="mt-7 font-serif text-5xl font-medium leading-[1.05] tracking-tight sm:text-7xl">
+          Make your day unforgettable.
+        </h2>
+        <p className="mx-auto mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Share a few details and we’ll come back with a thoughtful proposal — tailored to your occasion, your guests, and your taste.
+        </p>
+        <div className="mt-11">
+          <Button asChild className="group h-12 rounded-none bg-primary px-10 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90">
+            <Link to="/order">
+              Start your order
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </Button>
+        </div>
+        <p className="mt-7 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          A few minutes to submit · No commitment required
+        </p>
+      </EntryReveal>
     </section>
   );
 }
 
 function SiteFooter() {
   return (
-    <footer className="border-t bg-background pb-28 sm:pb-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 text-center sm:flex-row sm:px-8 sm:text-left">
+    <footer className="border-t border-border bg-background pb-24 sm:pb-0">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-5 py-12 text-center sm:flex-row sm:px-8 sm:text-left">
         <div className="flex items-center gap-4">
-          <img
-            src="https://images.fillout.com/orgid-960629/flowpublicid-7jii8daznn/widgetid-default/gbFPAAU5DyDCGPAS9ogDRh/pasted-image-1797904216857-xlnx6u59.png"
-            alt="Delixius Catering"
-            className="h-14 w-14 rounded-xl object-cover shadow-sm"
-          />
+          <img src={LOGO} alt="Delixius Catering" className="h-10 w-10 object-cover" />
           <div>
-            <p className="font-serif text-xl font-semibold text-foreground">Delixius Catering</p>
-            <p className="mt-1 text-sm text-muted-foreground">Elegant catering for weddings &amp; events</p>
+            <p className="font-serif text-xl font-medium tracking-wide text-foreground">Delixius Catering</p>
+            <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-muted-foreground">Weddings &amp; events</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs uppercase tracking-[0.16em] text-muted-foreground">
           <a href="#menu" className="transition-colors hover:text-foreground">Menu</a>
           <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
           <a href="#faq" className="transition-colors hover:text-foreground">FAQ</a>
-          <Link to="/order" className="font-medium text-primary transition-colors hover:text-primary/80">Order now</Link>
+          <Link to="/order" className="text-primary transition-opacity hover:opacity-70">Order now</Link>
         </div>
       </div>
-      <div className="border-t px-5 py-5 text-center text-xs text-muted-foreground sm:px-8">
-        <p>Â© {new Date().getUTCFullYear()} Delixius Catering. Crafted for memorable celebrations.</p>
+      <div className="border-t border-border px-5 py-6 text-center text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:px-8">
+        <p>© {new Date().getUTCFullYear()} Delixius Catering</p>
       </div>
     </footer>
   );
@@ -813,20 +554,16 @@ function MobileStickyCta() {
   return (
     <div
       className={cn(
-        'pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-4 transition-all duration-300 sm:hidden',
-        show ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
+        'pointer-events-none fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-sm transition-all duration-300 sm:hidden',
+        show ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
       )}
     >
-      <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-3 rounded-2xl border bg-background/[0.94] p-2 shadow-2xl backdrop-blur-xl">
-        <div className="min-w-0 flex-1 pl-2">
-          <p className="truncate text-sm font-semibold text-foreground">Ready to plan your event?</p>
-          <p className="truncate text-xs text-muted-foreground">Get a personal menu proposal</p>
-        </div>
-        <Button asChild className="shrink-0 rounded-xl px-5">
+      <div className="pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-4 px-5 py-3">
+        <span className="text-xs uppercase tracking-[0.16em] text-foreground">Ready to plan your event?</span>
+        <Button asChild className="h-9 rounded-none bg-primary px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground hover:bg-primary/90">
           <Link to="/order">Order now</Link>
         </Button>
       </div>
     </div>
   );
 }
-
