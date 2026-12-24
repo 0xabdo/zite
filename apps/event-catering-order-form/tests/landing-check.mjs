@@ -18,3 +18,15 @@ if (task === 1) {
   assert.match(css, /@keyframes/, 'minimal entry keyframes must exist');
   console.log('Task 1 CSS checks: PASS');
 }
+
+if (task === 2) {
+  const motion = read('src/components/EntryMotion.tsx');
+
+  assert.match(motion, /export const entryVariants/, 'entryVariants must be exported');
+  assert.match(motion, /export const entryStagger/, 'entryStagger must be exported');
+  assert.match(motion, /export function EntryReveal/, 'EntryReveal must be exported');
+  assert.match(motion, /useReducedMotion\(\)/, 'EntryReveal must check reduced motion');
+  assert.match(motion, /viewport=\{\{ once: true/, 'scroll reveal must run once');
+  assert.match(motion, /if \(reduceMotion\) return <div/, 'reduced motion must avoid opacity-0 traps');
+  console.log('Task 2 entry motion checks: PASS');
+}
