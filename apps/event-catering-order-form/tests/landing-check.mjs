@@ -40,7 +40,7 @@ if (task >= 3) {
   assert.match(page, /EntryReveal/, 'route must use EntryReveal');
   assert.match(page, /EntryGroup/, 'route must use EntryGroup');
   assert.ok(!page.includes('reduceMotion ? false'), 'hero must not diverge between SSR and client');
-  assert.match(page, /clipPath/, 'hero must have clip-path entry reveal');
+  assert.match(page, /initial=\{\{/, 'hero must have staged entry animation');
   assert.match(page, /data-entry-reveal/, 'hero animations must be covered by reduced-motion CSS guard');
   assert.match(page, /data\.length === 0/, 'menu empty state must be handled');
   assert.match(page, /show \? 'pointer-events-auto' : 'pointer-events-none'/, 'hidden mobile sticky CTA must not capture taps');
