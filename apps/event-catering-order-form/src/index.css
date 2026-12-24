@@ -106,7 +106,6 @@ html body [class~="branding-pill"] {
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    text-rendering: optimizeLegibility;
   }
   ::selection {
     background: hsl(var(--primary) / 0.18);
