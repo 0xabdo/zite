@@ -44,6 +44,8 @@ interface DatePickerProps {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
+  /** Days that can't be picked (greyed out in the calendar, rejected when typed). */
+  disabledDays?: (date: Date) => boolean;
 }
 
 function DatePicker({
@@ -52,6 +54,7 @@ function DatePicker({
   placeholder = 'Pick a date',
   disabled,
   className,
+  disabledDays,
 }: DatePickerProps) {
   const value = validDate(rawValue);
   const [open, setOpen] = React.useState(false);
@@ -81,7 +84,7 @@ function DatePicker({
 
   const commitTyped = () => {
     const parsed = parseDateText(text, value ?? new Date());
-    if (parsed || !text.trim()) {
+    if ((parsed && !disabledDays?.(parsed)) || !text.trim()) {
       commit(parsed);
     } else {
       // Unparseable text reverts to the last valid value
@@ -188,6 +191,7 @@ function DatePicker({
         <Calendar
           mode="single"
           selected={value}
+          disabled={disabledDays}
           month={month}
           onMonthChange={setMonth}
           onSelect={date => {
