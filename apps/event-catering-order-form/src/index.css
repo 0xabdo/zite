@@ -115,7 +115,31 @@ html body [class~="branding-pill"] {
 
 .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
 
-@keyframes soft-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+@keyframes hairline-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes quiet-settle {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.animate-hairline {
+  transform-origin: left center;
+  animation: hairline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-settle {
+  animation: quiet-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hairline,
+  .animate-settle {
+    animation: none;
+  }
 }
