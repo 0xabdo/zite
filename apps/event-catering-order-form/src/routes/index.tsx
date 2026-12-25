@@ -6,7 +6,7 @@ import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { EntryGroup, EntryReveal, entryEase, entryVariants } from '../components/EntryMotion';
 import { EntrySequence } from '../components/EntrySequence';
-import { CATERING_PHOTOS, GALLERY_IMAGES, HERO_IMG, LOGO, PLATED_IMG } from '../lib/media';
+import { CATERING_PHOTOS, EVENT_GALLERY_IMAGES, GALLERY_IMAGES, HERO_IMG, LOGO, PLATED_IMG } from '../lib/media';
 import { Reviews } from '../components/Reviews';
 
 export const Route = createFileRoute('/')({
@@ -299,11 +299,7 @@ function WhyDelixius() {
         </div>
 
         <EntryGroup className="mt-16 grid gap-4 sm:mt-20 sm:grid-cols-3">
-          {[
-            { src: GALLERY_IMAGES[1].src, alt: GALLERY_IMAGES[1].alt },
-            { src: GALLERY_IMAGES[0].src, alt: GALLERY_IMAGES[0].alt },
-            { src: HERO_IMG, alt: 'A beautifully set Delixius table' },
-          ].map((image) => (
+          {EVENT_GALLERY_IMAGES.map((image) => (
             <motion.figure
               key={image.src}
               variants={entryVariants}

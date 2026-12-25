@@ -72,3 +72,18 @@ export const CATERING_PHOTOS = [
     layout: '',
   },
 ] as const;
+
+export const EVENT_GALLERY_IMAGES = [
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/9zxgDJUibNSdovZZ9kc4bG/pasted-image-1798162115719-smppin8x.jpg',
+    alt: 'Delixius chefs in uniform overlooking a beautifully prepared event venue',
+  },
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/dSxLNGQsoNCxCZzdyM95eq/pasted-image-1798162115763-tmep89lq.jpg',
+    alt: 'A long catering buffet with fresh food and elegant wooden displays',
+  },
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/qKzDB8kRssVRrVWzNhRBaD/pasted-image-1798162115805-k5bhp14s.png',
+    alt: 'An elegant reception dining space dressed in rich red linens',
+  },
+] as const;
