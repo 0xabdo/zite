@@ -84,7 +84,8 @@ if (task >= 3) {
     assert.ok(media.includes(image), `original image ${image} must be preserved in media.ts`);
   }
   assert.match(page, /from '\.\.\/lib\/media'/, 'page must use shared media constants');
-  assert.match(page, /CRAFTED_IMAGE/, 'page must use the new crafted feature image');
+  assert.match(page, /src=\{OCCASION_IMAGES\[1\]\.src\}/, 'crafted feature must use the food photo');
+  assert.match(page, /title: 'Corporate & private',[\s\S]*?img: CRAFTED_IMAGE\.src/, 'Corporate & private must use the former crafted photo');
   assert.match(page, /GALLERY_IMAGES/, 'page must use the gallery image constants');
   assert.match(page, /EVENT_GALLERY_IMAGES\.map/, 'three-photo strip must use the new event photos');
   assert.match(page, /CRAFTED_IMAGE\.src/, 'crafted feature must use the new featured photo');

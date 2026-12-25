@@ -169,15 +169,15 @@ const OCCASIONS = [
     n: '02',
     title: 'Engagements',
     text: 'Refined canapés and warm hospitality for intimate celebrations.',
-    img: OCCASION_IMAGES[1].src,
-    alt: OCCASION_IMAGES[1].alt,
+    img: OCCASION_IMAGES[2].src,
+    alt: OCCASION_IMAGES[2].alt,
   },
   {
     n: '03',
     title: 'Corporate & private',
     text: 'Polished catering for launches, gatherings, and special nights.',
-    img: OCCASION_IMAGES[2].src,
-    alt: OCCASION_IMAGES[2].alt,
+    img: CRAFTED_IMAGE.src,
+    alt: CRAFTED_IMAGE.alt,
   },
 ];
 
@@ -234,8 +234,8 @@ function WhyDelixius() {
           <EntryReveal className="relative">
             <div className="relative mx-auto w-[94%] -rotate-2 rounded-[2rem] border border-border/70 bg-background p-2 shadow-[0_35px_65px_-30px_rgba(20,45,43,0.48)] transition-transform duration-700 hover:rotate-0 sm:rounded-[2.5rem]">
               <img
-                src={CRAFTED_IMAGE.src}
-                alt={CRAFTED_IMAGE.alt}
+                src={OCCASION_IMAGES[1].src}
+                alt={OCCASION_IMAGES[1].alt}
                 className="aspect-[4/5] w-full rounded-[1.55rem] object-cover sm:rounded-[2rem]"
               />
             </div>
