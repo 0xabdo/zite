@@ -125,12 +125,76 @@ html body [class~="branding-pill"] {
   animation: hairline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes bokeh-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.22; }
+  to { transform: translate3d(0, -30px, 0) scale(1.12); opacity: 0.5; }
+}
+
+.entry-bokeh {
+  animation: bokeh-drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 14s ease-in-out infinite alternate;
+}
+
+.grain-overlay {
+  background-image: radial-gradient(hsl(40 25% 18% / 0.055) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-hairline {
+  .animate-hairline,
+  .scroll-cue-line,
+  .entry-bokeh,
+  .animate-slow-zoom {
     animation: none;
+  }
+  .entry-bokeh {
+    display: none;
+  }
+  /* Collapse the cinematic scroll entry to the final table hero for reduced motion. */
+  .entry-sequence {
+    height: auto !important;
+  }
+  .entry-pin {
+    position: relative !important;
+    top: auto !important;
+    height: 100svh !important;
+  }
+  .entry-layer {
+    display: none !important;
+  }
+  .entry-pin-media,
+  .entry-pin-media * {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .entry-final {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
   }
   /* Keep SSR'd and JS-disabled entry content visible when motion is reduced. */
   [data-entry-reveal],

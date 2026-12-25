@@ -15,9 +15,12 @@ if (task >= 1) {
   assert.match(css, /--primary:\s*175 35% 25%;/, 'theme --primary must stay');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/, 'reduced-motion override must exist');
   assert.match(css, /scroll-behavior:\s*smooth/, 'smooth scrolling must remain for standard motion');
-  assert.match(css, /@keyframes/, 'minimal entry keyframes must exist');
+  assert.match(css, /@keyframes scroll-cue/, 'scroll cue keyframes must exist');
+  assert.match(css, /@keyframes bokeh-drift/, 'bokeh keyframes must exist');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\[data-entry-reveal\][\s\S]*opacity: 1 !important/, 'reduced-motion CSS guard must force entry wrappers visible');
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*clip-path: none !important/, 'reduced-motion CSS guard must clear clip-path');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.entry-sequence\s*\{[\s\S]*height:\s*auto !important/, 'reduced motion must collapse the scroll sequence');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.entry-layer\s*\{[\s\S]*display:\s*none !important/, 'reduced motion must hide decorative entry layers');
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.entry-final\s*\{[\s\S]*visibility:\s*visible !important/, 'reduced motion must show the final hero');
   console.log('Task 1 CSS checks: PASS');
 }
 
@@ -27,6 +30,7 @@ if (task >= 2) {
   assert.match(motion, /export const entryVariants/, 'entryVariants must be exported');
   assert.match(motion, /export const entryStagger/, 'entryStagger must be exported');
   assert.match(motion, /export function EntryReveal/, 'EntryReveal must be exported');
+  assert.match(motion, /export function EntryGroup/, 'EntryGroup must be exported');
   assert.match(motion, /viewport=\{\{ once: true/, 'scroll reveal must run once');
   assert.equal((motion.match(/data-entry-reveal/g) ?? []).length, 2, 'both EntryGroup and EntryReveal must mark wrappers for CSS reduced-motion guard');
   assert.ok(!motion.includes('useReducedMotion'), 'element type must not switch between SSR and client');
@@ -35,30 +39,60 @@ if (task >= 2) {
 
 if (task >= 3) {
   const page = read('src/routes/index.tsx');
+  const sequence = read('src/components/EntrySequence.tsx');
+  const media = read('src/lib/media.ts');
 
+  // Shared motion + scroll entry
   assert.match(page, /from '\.\.\/components\/EntryMotion'/, 'route must consume shared entry motion');
+  assert.match(page, /from '\.\.\/components\/EntrySequence'/, 'route must render the scroll entry sequence');
   assert.match(page, /EntryReveal/, 'route must use EntryReveal');
   assert.match(page, /EntryGroup/, 'route must use EntryGroup');
-  assert.ok(!page.includes('reduceMotion ? false'), 'hero must not diverge between SSR and client');
-  assert.match(page, /clipPath/, 'hero must have clip-path entry reveal');
-  assert.match(page, /data-entry-reveal/, 'hero animations must be covered by reduced-motion CSS guard');
-  assert.match(page, /data\.length === 0/, 'menu empty state must be handled');
-  assert.match(page, /show \? 'pointer-events-auto' : 'pointer-events-none'/, 'hidden mobile sticky CTA must not capture taps');
+  assert.ok(!page.includes('useReducedMotion'), 'page must not branch markup on reduced motion');
+  assert.ok(!sequence.includes('useReducedMotion'), 'sequence must not branch markup on reduced motion');
+  assert.ok(!page.includes('reduceMotion ? false'), 'page must not diverge between SSR and client');
 
-  for (const forbidden of ['shadow-', 'rounded-3xl', 'blur-2xl', 'h-13', 'animate={{ y: [']) {
-    assert.ok(!page.includes(forbidden), `minimal page must not contain ${forbidden}`);
+  assert.match(sequence, /useScroll\(\{[\s\S]*offset: \['start start', 'end end'\]/, 'entry must be a pinned scroll-driven sequence');
+  assert.match(sequence, /entry-sequence/, 'entry wrapper class must be present');
+  assert.match(sequence, /sticky top-0/, 'entry must pin to the viewport while scrolling');
+  assert.match(sequence, /entry-final/, 'entry must include the settled final hero');
+  assert.match(sequence, /entry-layer/, 'decorative entry layers must be marked for reduced-motion CSS');
+  assert.match(sequence, /HERO_IMG/, 'entry must use the original hero image');
+  assert.match(sequence, /PLATED_IMG/, 'entry foreground dish must use the original plated image');
+  assert.match(sequence, /GALLERY_IMAGES/, 'entry foreground cards must use the original gallery images');
+  assert.match(sequence, /Link to="\/order"/, 'final hero must link to /order');
+  assert.match(sequence, /href="#menu"/, 'final hero must link to the menu');
+  assert.match(sequence, /href="#trust"/, 'entry must offer a skip-intro link');
+  assert.match(sequence, /scrollYProgress\.on\('change'/, 'final hero interactivity must track scroll progress');
+  assert.match(sequence, /pointerEvents: atTable \? 'auto' : 'none'/, 'hidden final CTA must not capture taps');
+  assert.match(sequence, /atTable \? 'visible' : 'invisible'/, 'final hero must be hidden from focus until the table is reached');
+
+  // Menu + ordering flow
+  assert.match(page, /const menuQuery = queryOptions\(\{ queryKey: \['products', 'menu'\], queryFn: \(\) => listMenu\(\) \}\)/, 'menu query must be preserved');
+  assert.match(page, /loader: \(\{ context \}\) => context\.queryClient\.query\(menuQuery\)/, 'menu loader must be preserved');
+  assert.match(page, /useSuspenseQuery\(menuQuery\)/, 'menu must read from the suspense query');
+  assert.match(page, /data\.length === 0/, 'menu empty state must be handled');
+  assert.match(page, /product\.price/, 'menu price rendering must be handled');
+  assert.match(page, /from '\.\.\/components\/Reviews'/, 'existing Reviews carousel must be kept');
+  assert.match(page, /show \? 'pointer-events-auto[^']*' : 'pointer-events-none[^']*'/, 'hidden mobile sticky CTA must not capture taps');
+
+  for (const anchor of ['trust', 'occasions', 'why', 'menu', 'how', 'faq']) {
+    assert.match(page, new RegExp(`id="${anchor}"[^>]*scroll-mt-24|scroll-mt-24[^>]*id="${anchor}"`), `${anchor} must clear the floating nav with scroll-mt-24`);
   }
-  for (const anchor of ['trust', 'why', 'menu', 'how', 'faq']) {
-    assert.match(page, new RegExp(`id="${anchor}"[^>]*scroll-mt-24|scroll-mt-24[^>]*id="${anchor}"`), `${anchor} must clear fixed nav with scroll-mt-24`);
+  assert.match(read('src/components/Reviews.tsx'), /id="reviews"/, 'Reviews anchor must stay available for footer links');
+
+  // Brand assets are preserved in one shared module and consumed by the page/entry.
+  for (const image of ['gbFPAAU5DyDCGPAS9ogDRh', 'aQ4U5YJgVsz5WY2jqWSAum', 'm5pseMFiWhvqiUfRyeEMVZ', '8QYExEbGRXTHpyaxAtKXPH', 'trGpo1R9EE4yYF7oFv8Aq9', '5Qh1cXqZfMjKK3Tb9ZBsXB']) {
+    assert.ok(media.includes(image), `original image ${image} must be preserved in media.ts`);
   }
-  for (const image of ['m5pseMFiWhvqiUfRyeEMVZ', '8QYExEbGRXTHpyaxAtKXPH', 'trGpo1R9EE4yYF7oFv8Aq9', '5Qh1cXqZfMjKK3Tb9ZBsXB']) {
-    assert.ok(page.includes(image), `original gallery image ${image} must be preserved`);
-  }
+  assert.match(page, /from '\.\.\/lib\/media'/, 'page must use shared media constants');
+  assert.match(page, /PLATED_IMG/, 'page must use the plated image constant');
+  assert.match(page, /GALLERY_IMAGES/, 'page must use the gallery image constants');
+  assert.match(page, /HERO_IMG/, 'page must use the hero image constant');
 
   const orderLinks = page.match(/to="\/order"/g) ?? [];
-  assert.ok(orderLinks.length >= 4, `expected at least 4 /order links, got ${orderLinks.length}`);
+  assert.ok(orderLinks.length >= 5, `expected at least 5 /order links in page, got ${orderLinks.length}`);
 
-  const sectionOrder = ['Hero', 'TrustStrip', 'Occasions', 'WhyDelixius', 'Menu', 'Steps', 'Faq', 'Reviews', 'ContactBand', 'SiteFooter', 'MobileStickyCta'];
+  const sectionOrder = ['SiteNav', 'EntrySequence', 'TrustStrip', 'Occasions', 'WhyDelixius', 'Menu', 'Steps', 'Faq', 'Reviews', 'ContactBand', 'SiteFooter', 'MobileStickyCta'];
   let lastIndex = -1;
   for (const name of sectionOrder) {
     const idx = page.indexOf(`<${name} />`);
@@ -66,5 +100,6 @@ if (task >= 3) {
     lastIndex = idx;
   }
 
-  console.log('Task 3 minimal route checks: PASS');
+  assert.ok(!page.includes('h-13'), 'invalid spacing utility h-13 must not be used');
+  console.log('Task 3 landing page checks: PASS');
 }
