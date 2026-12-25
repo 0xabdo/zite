@@ -8,6 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ChoiceGroup, Field } from './FormControls';
 import { BUDGETS, DIETARY, EVENT_TYPES, MENU_ITEMS, SERVICE_STYLES, type Errors, type OrderAnswers } from '../lib/order-form';
 
+const fieldClass = 'h-12 rounded-xl border-border/80 bg-background/70 px-4 text-[15px] shadow-none transition-colors placeholder:text-muted-foreground/60 focus-visible:ring-primary/20';
+const areaClass = 'rounded-xl border-border/80 bg-background/70 px-4 py-3 text-[15px] shadow-none transition-colors placeholder:text-muted-foreground/60 focus-visible:ring-primary/20';
+
 type Props = {
   a: OrderAnswers;
   set: <K extends keyof OrderAnswers>(k: K, v: OrderAnswers[K]) => void;
@@ -21,13 +24,13 @@ export function DetailsStep({ a, set, errors, blur }: Props) {
   return (
     <>
       <Field id="fullName" label="Full name" error={errors.fullName}>
-        <Input id="fullName" autoComplete="name" placeholder="Sara Ahmed" value={a.fullName} onChange={e => set('fullName', e.target.value)} onBlur={() => blur('fullName')} {...err(errors, 'fullName')} />
+        <Input id="fullName" autoComplete="name" placeholder="Sara Ahmed" value={a.fullName} onChange={e => set('fullName', e.target.value)} onBlur={() => blur('fullName')} className={fieldClass} {...err(errors, 'fullName')} />
       </Field>
       <Field id="email" label="Email" error={errors.email}>
-        <Input id="email" type="email" inputMode="email" autoComplete="email" placeholder="sara@example.com" value={a.email} onChange={e => set('email', e.target.value)} onBlur={() => blur('email')} {...err(errors, 'email')} />
+        <Input id="email" type="email" inputMode="email" autoComplete="email" placeholder="sara@example.com" value={a.email} onChange={e => set('email', e.target.value)} onBlur={() => blur('email')} className={fieldClass} {...err(errors, 'email')} />
       </Field>
       <Field id="phone" label="Phone number" error={errors.phone}>
-        <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+20 100 123 4567" value={a.phone} onChange={e => set('phone', e.target.value)} onBlur={() => blur('phone')} {...err(errors, 'phone')} />
+        <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+20 100 123 4567" value={a.phone} onChange={e => set('phone', e.target.value)} onBlur={() => blur('phone')} className={fieldClass} {...err(errors, 'phone')} />
       </Field>
     </>
   );
@@ -48,10 +51,10 @@ export function EventStep({ a, set, errors, blur }: Props) {
         </div>
       </Field>
       <Field id="guestCount" label="Number of guests" error={errors.guestCount}>
-        <Input id="guestCount" type="number" inputMode="numeric" min={1} placeholder="150" value={a.guestCount} onChange={e => set('guestCount', e.target.value)} onBlur={() => blur('guestCount')} {...err(errors, 'guestCount')} />
+        <Input id="guestCount" type="number" inputMode="numeric" min={1} placeholder="150" value={a.guestCount} onChange={e => set('guestCount', e.target.value)} onBlur={() => blur('guestCount')} className={fieldClass} {...err(errors, 'guestCount')} />
       </Field>
       <Field id="venue" label="Venue or address" error={errors.venue}>
-        <Input id="venue" autoComplete="street-address" placeholder="Grand Hall, Nasr City, Cairo" value={a.venue} onChange={e => set('venue', e.target.value)} onBlur={() => blur('venue')} {...err(errors, 'venue')} />
+        <Input id="venue" autoComplete="street-address" placeholder="Grand Hall, Nasr City, Cairo" value={a.venue} onChange={e => set('venue', e.target.value)} onBlur={() => blur('venue')} className={fieldClass} {...err(errors, 'venue')} />
       </Field>
     </>
   );
@@ -65,12 +68,12 @@ export function FoodStep({ a, set, errors }: Props) {
       <ChoiceGroup id="dietaryNeeds" legend="Dietary needs" options={DIETARY} value={a.dietaryNeeds} onChange={v => set('dietaryNeeds', v as string[])} multiple variant="pills" optional />
       <Field id="budget" label="Budget per guest" optional>
         <Select value={a.budget || undefined} onValueChange={v => set('budget', v)}>
-          <SelectTrigger id="budget"><SelectValue placeholder="Choose a range" /></SelectTrigger>
+          <SelectTrigger id="budget" className={fieldClass}><SelectValue placeholder="Choose a range" /></SelectTrigger>
           <SelectContent>{BUDGETS.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}</SelectContent>
         </Select>
       </Field>
       <Field id="notes" label="Anything else we should know?" optional>
-        <Textarea id="notes" rows={4} placeholder="Favorite dishes, timing, decoration ideas…" value={a.notes} onChange={e => set('notes', e.target.value)} />
+        <Textarea id="notes" rows={4} placeholder="Favorite dishes, timing, decoration ideas…" value={a.notes} onChange={e => set('notes', e.target.value)} className={areaClass} />
       </Field>
     </>
   );
