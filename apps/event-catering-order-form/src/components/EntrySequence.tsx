@@ -274,10 +274,10 @@ export function EntrySequence() {
                 </Link>
               </Button>
               <a
-                href="#menu"
+                href="#catering-preview"
                 className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/35 px-9 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-white hover:bg-white/10 sm:w-auto"
               >
-                Explore the menu
+                See our catering
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>

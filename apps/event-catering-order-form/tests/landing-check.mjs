@@ -60,22 +60,21 @@ if (task >= 3) {
   assert.match(sequence, /PLATED_IMG/, 'entry foreground dish must use the original plated image');
   assert.match(sequence, /GALLERY_IMAGES/, 'entry foreground cards must use the original gallery images');
   assert.match(sequence, /Link to="\/order"/, 'final hero must link to /order');
-  assert.match(sequence, /href="#menu"/, 'final hero must link to the menu');
+  assert.match(sequence, /href="#catering-preview"/, 'final hero must link to the catering photo preview');
   assert.match(sequence, /href="#trust"/, 'entry must offer a skip-intro link');
   assert.match(sequence, /scrollYProgress\.on\('change'/, 'final hero interactivity must track scroll progress');
   assert.match(sequence, /pointerEvents: atTable \? 'auto' : 'none'/, 'hidden final CTA must not capture taps');
   assert.match(sequence, /atTable \? 'visible' : 'invisible'/, 'final hero must be hidden from focus until the table is reached');
 
-  // Menu + ordering flow
-  assert.match(page, /const menuQuery = queryOptions\(\{ queryKey: \['products', 'menu'\], queryFn: \(\) => listMenu\(\) \}\)/, 'menu query must be preserved');
-  assert.match(page, /loader: \(\{ context \}\) => context\.queryClient\.query\(menuQuery\)/, 'menu loader must be preserved');
-  assert.match(page, /useSuspenseQuery\(menuQuery\)/, 'menu must read from the suspense query');
-  assert.match(page, /data\.length === 0/, 'menu empty state must be handled');
-  assert.match(page, /product\.price/, 'menu price rendering must be handled');
+  // Catering photo preview + ordering flow
+  assert.match(page, /function CateringPreview\(\)/, 'landing page must show the catering photo preview');
+  assert.match(page, /CATERING_PHOTOS\.map/, 'preview must render the shared catering photos');
+  assert.ok(!page.includes('function Menu()'), 'product menu section must be removed');
+  assert.ok(!page.includes('listMenu'), 'landing page must no longer load the product catalogue');
   assert.match(page, /from '\.\.\/components\/Reviews'/, 'existing Reviews carousel must be kept');
   assert.match(page, /show \? 'pointer-events-auto[^']*' : 'pointer-events-none[^']*'/, 'hidden mobile sticky CTA must not capture taps');
 
-  for (const anchor of ['trust', 'occasions', 'why', 'menu', 'how', 'faq']) {
+  for (const anchor of ['trust', 'occasions', 'why', 'catering-preview', 'how', 'faq']) {
     assert.match(page, new RegExp(`id="${anchor}"[^>]*scroll-mt-24|scroll-mt-24[^>]*id="${anchor}"`), `${anchor} must clear the floating nav with scroll-mt-24`);
   }
   assert.match(read('src/components/Reviews.tsx'), /id="reviews"/, 'Reviews anchor must stay available for footer links');
@@ -92,7 +91,7 @@ if (task >= 3) {
   const orderLinks = page.match(/to="\/order"/g) ?? [];
   assert.ok(orderLinks.length >= 5, `expected at least 5 /order links in page, got ${orderLinks.length}`);
 
-  const sectionOrder = ['SiteNav', 'EntrySequence', 'TrustStrip', 'Occasions', 'WhyDelixius', 'Menu', 'Steps', 'Faq', 'Reviews', 'ContactBand', 'SiteFooter', 'MobileStickyCta'];
+  const sectionOrder = ['SiteNav', 'EntrySequence', 'TrustStrip', 'Occasions', 'WhyDelixius', 'CateringPreview', 'Steps', 'Faq', 'Reviews', 'ContactBand', 'SiteFooter', 'MobileStickyCta'];
   let lastIndex = -1;
   for (const name of sectionOrder) {
     const idx = page.indexOf(`<${name} />`);

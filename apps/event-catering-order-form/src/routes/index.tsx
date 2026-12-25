@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronDown, Clock3, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -7,11 +6,8 @@ import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { EntryGroup, EntryReveal, entryEase, entryVariants } from '../components/EntryMotion';
 import { EntrySequence } from '../components/EntrySequence';
-import { GALLERY_IMAGES, HERO_IMG, LOGO, PLATED_IMG } from '../lib/media';
-import { listMenu } from '../lib/menu.functions';
+import { CATERING_PHOTOS, GALLERY_IMAGES, HERO_IMG, LOGO, PLATED_IMG } from '../lib/media';
 import { Reviews } from '../components/Reviews';
-
-const menuQuery = queryOptions({ queryKey: ['products', 'menu'], queryFn: () => listMenu() });
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -20,7 +16,6 @@ export const Route = createFileRoute('/')({
       { name: 'description', content: 'Elegant catering for weddings, engagements, birthdays and private events. Request a tailored menu in minutes.' },
     ],
   }),
-  loader: ({ context }) => context.queryClient.query(menuQuery),
   component: Home,
 });
 
@@ -43,7 +38,7 @@ function Home() {
             <TrustStrip />
             <Occasions />
             <WhyDelixius />
-            <Menu />
+            <CateringPreview />
             <Steps />
             <Faq />
             <Reviews />
@@ -75,7 +70,7 @@ function SiteNav() {
   }, []);
 
   const links = [
-    { href: '#menu', label: 'Menu' },
+    { href: '#catering-preview', label: 'Catering' },
     { href: '#why', label: 'Why us' },
     { href: '#how', label: 'Process' },
     { href: '#faq', label: 'FAQ' },
@@ -288,8 +283,8 @@ function WhyDelixius() {
             </EntryGroup>
 
             <EntryReveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <a href="#menu" className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-                <span className="border-b border-primary/40 pb-1 transition-colors group-hover:border-primary">Discover the menu</span>
+              <a href="#catering-preview" className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+                <span className="border-b border-primary/40 pb-1 transition-colors group-hover:border-primary">See our catering</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <Link
@@ -333,89 +328,56 @@ function WhyDelixius() {
   );
 }
 
-function Menu() {
-  const { data } = useSuspenseQuery(menuQuery);
-
+function CateringPreview() {
   return (
-    <section id="menu" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
-      <EntryReveal className="mx-auto max-w-3xl text-center">
-        <Script>From our kitchen</Script>
-        <h2 className="mt-2 font-serif text-4xl font-medium leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-          A taste of what we serve.
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-          A curated selection to inspire your event. Every menu can be tailored to your occasion, taste, and guests.
-        </p>
-      </EntryReveal>
-
-      {data.length === 0 ? (
-        <EntryReveal className="mx-auto mt-12 max-w-2xl rounded-[2rem] border border-border/70 bg-card px-6 py-12 text-center sm:mt-16 sm:px-10">
-          <Sparkles className="mx-auto h-5 w-5 text-primary" />
-          <p className="mt-5 font-serif text-3xl font-medium">Your menu, your way.</p>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Our menu is being refreshed — tell us what you’d love and we’ll build a proposal around it.
+    <section id="catering-preview" className="scroll-mt-24 border-y border-border/70 bg-[hsl(90_20%_93%)]">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <EntryReveal className="mx-auto max-w-3xl text-center">
+          <Script>A taste of Delixius</Script>
+          <h2 className="mt-2 font-serif text-4xl font-medium leading-[1.04] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+            Catering made to bring people together.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            Explore a few moments from our tables — generous buffets, elegant bites, and thoughtful presentation for every celebration.
           </p>
-          <Button
-            asChild
-            className="mt-7 h-11 rounded-full bg-primary px-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:bg-primary/90"
-          >
-            <Link to="/order">Start your order</Link>
-          </Button>
         </EntryReveal>
-      ) : (
-        <EntryGroup className="mt-12 grid gap-x-7 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
-          {data.map((product) => (
-            <motion.article key={product.id} variants={entryVariants} className="group">
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-muted">
-                {product.imageUrl ? (
-                  <img
-                    src={product.imageUrl}
-                    alt={product.name}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
-                  />
-                ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center bg-secondary/60 text-primary/60">
-                    <Sparkles className="h-7 w-7" />
-                  </div>
-                )}
-                <span className="pointer-events-none absolute inset-0 rounded-[1.75rem] ring-1 ring-inset ring-white/15" />
-              </div>
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary/75">{product.category}</p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-medium leading-tight text-foreground sm:text-[1.7rem]">
-                    {product.name}
-                  </h3>
-                </div>
-                {product.price != null && (
-                  <p className="shrink-0 rounded-full border border-border/80 bg-card px-3.5 py-1.5 font-serif text-lg font-medium text-foreground">
-                    {product.price.toLocaleString('en-US')}{' '}
-                    <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">EGP</span>
-                  </p>
-                )}
-              </div>
-              {product.description && (
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
-              )}
-            </motion.article>
+
+        <EntryGroup className="mt-12 grid auto-rows-[170px] grid-cols-2 gap-3 sm:mt-16 sm:auto-rows-[210px] sm:gap-4 md:grid-cols-4 lg:auto-rows-[230px]">
+          {CATERING_PHOTOS.map((photo, index) => (
+            <motion.figure
+              key={photo.src}
+              variants={entryVariants}
+              className={cn('group relative isolate overflow-hidden rounded-[1.4rem] border border-border/70 bg-muted sm:rounded-[1.75rem]', photo.layout)}
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[hsl(176_35%_8%/0.78)] via-transparent to-transparent" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 font-serif text-lg font-medium text-white sm:p-5 sm:text-xl">
+                {photo.title}
+              </figcaption>
+            </motion.figure>
           ))}
         </EntryGroup>
-      )}
 
-      <EntryReveal className="mt-14 flex flex-col items-center gap-3 text-center">
-        <Button
-          asChild
-          className="group h-12 rounded-full bg-primary px-10 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90"
-        >
-          <Link to="/order">
-            Build your menu
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-        </Button>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          Takes a few minutes · Personal proposal
-        </p>
-      </EntryReveal>
+        <EntryReveal className="mt-10 flex flex-col items-center gap-3 text-center sm:mt-12">
+          <Button
+            asChild
+            className="group h-12 rounded-full bg-primary px-10 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground hover:bg-primary/90"
+          >
+            <Link to="/order">
+              Plan your catering
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </Button>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Share your occasion · We’ll shape a proposal around it
+          </p>
+        </EntryReveal>
+      </div>
     </section>
   );
 }
@@ -613,7 +575,7 @@ function SiteFooter() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-primary/70">Explore</p>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
               {[
-                { label: 'Our menu', href: '#menu' },
+                { label: 'Catering preview', href: '#catering-preview' },
                 { label: 'Why Delixius', href: '#why' },
                 { label: 'How it works', href: '#how' },
                 { label: 'FAQ', href: '#faq' },
@@ -651,7 +613,7 @@ function SiteFooter() {
               className="group mt-5 h-11 rounded-full bg-primary px-7 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:bg-primary/90"
             >
               <Link to="/order">
-                Plan your menu
+                Plan your event
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Button>
