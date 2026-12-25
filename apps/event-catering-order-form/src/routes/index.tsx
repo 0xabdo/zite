@@ -6,7 +6,7 @@ import { Button } from '@project/components/ui/button';
 import { cn } from '@project/components/lib/utils';
 import { EntryGroup, EntryReveal, entryEase, entryVariants } from '../components/EntryMotion';
 import { EntrySequence } from '../components/EntrySequence';
-import { CATERING_PHOTOS, EVENT_GALLERY_IMAGES, GALLERY_IMAGES, HERO_IMG, LOGO, PLATED_IMG } from '../lib/media';
+import { CATERING_PHOTOS, CRAFTED_IMAGE, EVENT_GALLERY_IMAGES, GALLERY_IMAGES, LOGO, OCCASION_IMAGES } from '../lib/media';
 import { Reviews } from '../components/Reviews';
 
 export const Route = createFileRoute('/')({
@@ -162,29 +162,22 @@ const OCCASIONS = [
     n: '01',
     title: 'Weddings',
     text: 'Elegant receptions, plated dinners, and dessert tables styled with care.',
-    img: HERO_IMG,
-    alt: 'A candlelit wedding reception table set for dinner',
+    img: OCCASION_IMAGES[0].src,
+    alt: OCCASION_IMAGES[0].alt,
   },
   {
     n: '02',
     title: 'Engagements',
     text: 'Refined canapés and warm hospitality for intimate celebrations.',
-    img: GALLERY_IMAGES[0].src,
-    alt: GALLERY_IMAGES[0].alt,
+    img: OCCASION_IMAGES[1].src,
+    alt: OCCASION_IMAGES[1].alt,
   },
   {
     n: '03',
-    title: 'Birthdays',
-    text: 'A joyful spread styled to match the mood of the day.',
-    img: GALLERY_IMAGES[2].src,
-    alt: GALLERY_IMAGES[2].alt,
-  },
-  {
-    n: '04',
     title: 'Corporate & private',
     text: 'Polished catering for launches, gatherings, and special nights.',
-    img: GALLERY_IMAGES[1].src,
-    alt: GALLERY_IMAGES[1].alt,
+    img: OCCASION_IMAGES[2].src,
+    alt: OCCASION_IMAGES[2].alt,
   },
 ];
 
@@ -201,7 +194,7 @@ function Occasions() {
         </p>
       </EntryReveal>
 
-      <EntryGroup className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-16 lg:grid-cols-4 lg:gap-x-6">
+      <EntryGroup className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-16 lg:grid-cols-3 lg:gap-x-6">
         {OCCASIONS.map((item) => (
           <motion.article key={item.title} variants={entryVariants} className="group">
             <div className="relative overflow-hidden rounded-t-full rounded-b-[1.5rem] border border-border/70 bg-muted sm:rounded-b-[1.75rem]">
@@ -239,11 +232,11 @@ function WhyDelixius() {
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
         <div className="grid gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-20">
           <EntryReveal className="relative">
-            <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-muted sm:rounded-[2.5rem]">
+            <div className="relative mx-auto w-[94%] -rotate-2 rounded-[2rem] border border-border/70 bg-background p-2 shadow-[0_35px_65px_-30px_rgba(20,45,43,0.48)] transition-transform duration-700 hover:rotate-0 sm:rounded-[2.5rem]">
               <img
-                src={PLATED_IMG}
-                alt="A plated Delixius dish, finished with care"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                src={CRAFTED_IMAGE.src}
+                alt={CRAFTED_IMAGE.alt}
+                className="aspect-[4/5] w-full rounded-[1.55rem] object-cover sm:rounded-[2rem]"
               />
             </div>
             <div className="absolute -bottom-6 -right-2 hidden w-40 overflow-hidden rounded-[1.4rem] border-[6px] border-[hsl(90_20%_93%)] bg-muted shadow-[0_30px_60px_-30px_rgba(20,45,43,0.45)] sm:block lg:-right-6 lg:w-48">
@@ -589,7 +582,7 @@ function SiteFooter() {
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-primary/70">Occasions</p>
             <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-              {['Weddings', 'Engagements', 'Birthdays', 'Corporate & private'].map((label) => (
+              {['Weddings', 'Engagements', 'Corporate & private'].map((label) => (
                 <li key={label}>
                   <a href="#occasions" className="transition-colors hover:text-foreground">
                     {label}

@@ -84,13 +84,16 @@ if (task >= 3) {
     assert.ok(media.includes(image), `original image ${image} must be preserved in media.ts`);
   }
   assert.match(page, /from '\.\.\/lib\/media'/, 'page must use shared media constants');
-  assert.match(page, /PLATED_IMG/, 'page must use the plated image constant');
+  assert.match(page, /CRAFTED_IMAGE/, 'page must use the new crafted feature image');
   assert.match(page, /GALLERY_IMAGES/, 'page must use the gallery image constants');
   assert.match(page, /EVENT_GALLERY_IMAGES\.map/, 'three-photo strip must use the new event photos');
+  assert.match(page, /CRAFTED_IMAGE\.src/, 'crafted feature must use the new featured photo');
+  assert.match(page, /OCCASION_IMAGES\[0\]\.src/, 'occasion cards must use the new category photos');
+  assert.ok(!page.includes("title: 'Birthdays'"), 'birthday occasion card must be removed');
+  assert.ok(!page.includes("'Birthdays'"), 'birthday footer item must be removed');
   for (const image of ['9zxgDJUibNSdovZZ9kc4bG', 'dSxLNGQsoNCxCZzdyM95eq', 'qKzDB8kRssVRrVWzNhRBaD']) {
     assert.ok(media.includes(image), `new event image ${image} must be preserved in media.ts`);
   }
-  assert.match(page, /HERO_IMG/, 'page must use the hero image constant');
 
   const orderLinks = page.match(/to="\/order"/g) ?? [];
   assert.ok(orderLinks.length >= 5, `expected at least 5 /order links in page, got ${orderLinks.length}`);

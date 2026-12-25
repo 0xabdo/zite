@@ -87,3 +87,23 @@ export const EVENT_GALLERY_IMAGES = [
     alt: 'An elegant reception dining space dressed in rich red linens',
   },
 ] as const;
+
+export const CRAFTED_IMAGE = {
+  src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/7etdmwQYLTHEEjREZhZaMs/pasted-image-1798162603912-pmxzo7cx.jpg',
+  alt: 'Custom baby shower backdrop with a warm neutral balloon installation',
+} as const;
+
+export const OCCASION_IMAGES = [
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/oz3bR2HYRXQKaqJuCp9BJp/pasted-image-1798162603945-x9e3m24k.png',
+    alt: 'Outdoor wedding reception with a dramatic red stage and dining tables',
+  },
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/4h8Ds3Eav58wUoavg5aAX7/pasted-image-1798162604010-cwx4r6ft.png',
+    alt: 'A colorful charcuterie platter arranged for guests to share',
+  },
+  {
+    src: 'https://images.fillout.com/orgid-960629/flowpublicid-svze3tuem3/widgetid-default/qrYQ9CVqAF6D7YarR8kzvx/pasted-image-1798162795815-ww6n68rb.png',
+    alt: 'Delixius branded table setting with flowers at an evening event',
+  },
+] as const;
